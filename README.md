@@ -9,7 +9,7 @@ A game clip recorder and editor for Windows. This page holds only the finished a
 [Watch the full video](tutorial.mp4)
 
 1. Open [the newest release](../../releases/latest).
-2. Download the file that starts with `Lorite-Setup`.
+2. Download the file that starts with `Lorite-Setup`, the one marked **DOWNLOAD THIS ONE**.
 3. Run it. Windows may show a blue screen about an unknown app. If this page's link came straight from
    the person who gave you the app, press **More info**, then **Run anyway**. If it did not, do not run it.
 
