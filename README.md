@@ -17,6 +17,17 @@ A game clip recorder and editor for Windows. This page holds only the finished a
 Already have a SADSTAR Clips test version? Download this setup and install it over the old one. Your
 clips and settings stay.
 
+## Before you install: update Windows' antivirus
+
+Open **Windows Security**, then **Virus & threat protection**, then **Protection updates**, and press
+**Check for updates**. Lorite is new and not signed yet, and Windows sometimes guesses wrong about such
+programs. An antivirus that is out of date may be more likely to. Updating may help. It is no promise, and
+Microsoft has not answered our reports for the newest version yet.
+
+If Windows Security still warns about Lorite or removes it, please do not press Allow, do not add an
+exception and do not bring the file back. Tell the person who gave you Lorite, with a screenshot of the
+warning (Windows Security, Protection history), so it can be reported to Microsoft.
+
 ## Graphics cards
 
 Tried on an AMD card. It has not been fully tested on Nvidia cards yet.
