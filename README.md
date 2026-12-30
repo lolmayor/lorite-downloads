@@ -15,7 +15,7 @@
   <a href="#install">Install</a> ·
   <a href="#what-you-need">What you need</a> ·
   <a href="../../releases/latest">What's new</a> ·
-  <a href="https://nazmur.pages.dev/sadstar/">About Lorite</a>
+  <a href="https://nazmur.pages.dev/lorite/">About Lorite</a>
 </p>
 
 ![The clips window, with clips of made-up games](pictures/clips.png)
