@@ -24,10 +24,10 @@
 
 - **Records while you play.** It keeps the last minute in memory, and <kbd>F8</kbd> saves it. You can change the length and the key.
 - **Sound:** the game, Discord and your microphone. You can turn the microphone off in Settings, Audio.
-- **Editor:** cut, zoom, change the speed, add text and subtitles, make the clip upright for phones, or make a GIF.
+- **Editor:** cut, zoom, change the speed, add text, make the clip upright for phones, or make a GIF.
 - **Sharing:** "Copy for Discord" makes a copy to paste into a chat. YouTube uploads and share links are there too, once you set them up.
 - **More:** long recordings, screenshots, your own keys for an app or a whole screen, and saving by voice (off until you switch it on).
-- **Coming from Medal, ShadowPlay or AMD?** "Bring over clips" brings your old clips in.
+- **Coming from Medal, ShadowPlay, AMD or SteelSeries?** "Bring over clips" brings your old clips in.
 
 ![The editor, with a clip's timeline](pictures/editor.png)
 
@@ -60,7 +60,7 @@ warning (Windows Security, Protection history), so it can be reported to Microso
 
 - **Windows.** Lorite is made and tried on Windows 11. Windows 10 has not been tried.
 - **A graphics card** is best. It was made on an AMD card. Nvidia has had less testing, mostly one card
-  (RTX 5070 Ti). Without a card that can record, the processor does it, and games can lose more FPS.
+  (RTX 5070 Ti). Intel graphics are not used for recording yet. Without a card that can record, the processor does it, and games can lose more FPS.
 - **Disk space:** about 50 MB for the app, plus room for your clips. The setup shows what it needs.
 
 ## Updates
@@ -76,5 +76,5 @@ Sending FPS numbers, problem reports and logs is **off** until you turn it on, i
 
 ## FFmpeg
 
-The app comes with FFmpeg (GPL; its licence comes with it). Its licence and a copy of its source are attached to
+The app comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to
 every release.
