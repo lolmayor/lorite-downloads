@@ -76,5 +76,5 @@ Sending FPS numbers, problem reports and logs is **off** until you turn it on, i
 
 ## FFmpeg
 
-The app comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to
+The app comes with FFmpeg (GPL; its licence comes with it). Its licence and a copy of its source are attached to
 every release.
