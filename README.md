@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="pictures/logo-dark-page.svg">
-    <img src="pictures/logo-light-page.svg" alt="Lorite" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="pictures/logo-dark-page.png">
+    <img src="pictures/logo-light-page.png" alt="Lorite" width="420">
   </picture>
 </p>
 
