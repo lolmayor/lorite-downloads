@@ -21,7 +21,7 @@ clips and settings stay.
 
 In **Windows Security**, open **Virus & threat protection**, then **Protection updates**, and press
 **Check for updates**. An old one can flag new apps by mistake. Lorite is new and not signed yet, so
-this may help. It is no promise, and Microsoft has not answered our reports for the newest version yet.
+this may help. It is no promise.
 
 If Windows Security still warns about Lorite or removes it, please do not press Allow, do not add an
 exception and do not bring the file back. Tell the person who gave you Lorite, with a screenshot of the
