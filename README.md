@@ -20,7 +20,7 @@
   <a href="https://nazmur.pages.dev/lorite/">About Lorite</a>
 </p>
 
-![The clips window, with clips of made-up games](pictures/clips.png)
+![The clips window and the editor at work, with made-up games](pictures/tour.gif)
 
 ## What it does
 
