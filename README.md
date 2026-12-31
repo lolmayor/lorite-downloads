@@ -19,3 +19,5 @@ Tell the person who gave you the app.
 
 **[Help](https://lolmayor.github.io/lorite-downloads/help.html):** antivirus warnings, what your PC needs, updates, reports and licenses.
 The app comes with FFmpeg (GPL); its license and source are attached to every release.
+
+[Share link setup](backblaze-setup.md) · [About Lorite](https://nazmur.pages.dev/lorite/)
