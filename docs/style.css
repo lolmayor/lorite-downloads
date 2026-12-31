@@ -14,7 +14,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding-top
 h1{font-size:clamp(46px,6.4vw,96px);letter-spacing:-.035em}.hero p{font-size:21px;line-height:1.5;margin:22px 0 28px}
 .btn{display:inline-block;background:#fff;color:#1d1070;font-weight:800;padding:17px 28px;border-radius:12px;text-decoration:none;box-shadow:0 6px 0 #2b12a8}
 .hero img{border-radius:16px;box-shadow:0 40px 90px rgba(15,4,80,.55);transform:perspective(1500px) rotateY(-12deg) rotateX(3deg)}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:20px;padding-bottom:28px}.four div{background:#fff;color:#15102e;border-radius:16px;padding:20px}.four b{font:800 25px Bric,Figtree,sans-serif;display:block;margin-bottom:4px}.four span{font-size:15px;line-height:1.45;color:#564f7a}
+.four{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:20px;padding-bottom:28px}.four div{background:#fff;color:#15102e;border-radius:16px;padding:20px}.four b{font:800 25px Bric,Figtree,sans-serif;display:block;margin-bottom:4px}.four span{font-size:15px;line-height:1.45;color:#564f7a}
 .two{background:#140b3d;padding:70px 0 40px}.two .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:center}
 h2{font-size:52px;letter-spacing:-.03em}
 video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:14px}
