@@ -1,11 +1,12 @@
 <p align="center">
-  <a href="https://lolmayor.github.io/lorite-downloads/"><img src="docs/media/banner.png" alt="Lorite. Press F8 and keep the last minute. A game clip recorder and editor for Windows." width="100%"></a>
+  <a href="docs/watch.mp4"><img src="docs/media/banner.png" alt="Lorite. Press F8 and keep the last minute. A game clip recorder and editor for Windows." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="docs/media/button-download.png" alt="Download for Windows" width="278"></a>
-  <a href="https://lolmayor.github.io/lorite-downloads/"><img src="docs/media/button-site.png" alt="Open the website: features, comparison and video" width="278"></a>
 </p>
+
+**[Watch how it works](docs/watch.mp4)** (2 minutes, with sound, made on version 0.9.3)
 
 ## Install
 
@@ -17,7 +18,7 @@
 If Windows Security warns about Lorite or removes it, do not press Allow or add an exception.
 Tell the person who gave you the app.
 
-**[Help](https://lolmayor.github.io/lorite-downloads/help.html):** antivirus warnings, what your PC needs, updates, reports and licenses.
+**[Help](HELP.md):** antivirus warnings, what your PC needs, updates, reports and licenses.
 The app comes with FFmpeg (GPL); its license and source are attached to every release.
 
 [Share link setup](backblaze-setup.md) · [About Lorite](https://nazmur.pages.dev/lorite/)
