@@ -35,7 +35,7 @@
 
 ## Install
 
-<a href="https://lolmayor.github.io/lorite-downloads/"><img src="docs/cover.jpg" alt="Watch the video: how to install and use Lorite" width="270"></a>
+<a href="https://lolmayor.github.io/lorite-downloads/"><img src="docs/cover-wide.jpg" alt="Watch the video: how to install and use Lorite" width="100%"></a>
 
 [Watch the video](https://lolmayor.github.io/lorite-downloads/) (2 minutes, with sound) or [download it](https://github.com/lolmayor/lorite-downloads/raw/main/docs/video.mp4) (47 MB). It shows an older version (0.9.3). A newer one will follow.<br>
 Voice acting by the creator's friends.
