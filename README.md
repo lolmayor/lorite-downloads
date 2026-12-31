@@ -1,13 +1,15 @@
-# Lorite
+<p align="center">
+  <a href="https://lolmayor.github.io/lorite-downloads/"><img src="docs/media/banner.png" alt="Lorite. Press F8 and keep the last minute. A game clip recorder and editor for Windows." width="100%"></a>
+</p>
 
-A game clip recorder and editor for Windows. This page holds only the finished app.
+<p align="center">
+  <a href="../../releases/latest"><img src="docs/media/button-download.png" alt="Download for Windows" width="278"></a>
+  <a href="https://lolmayor.github.io/lorite-downloads/"><img src="docs/media/button-site.png" alt="Open the website: features, comparison and video" width="278"></a>
+</p>
+
+This page holds only the finished app. The [website](https://lolmayor.github.io/lorite-downloads/) shows what it does, how it compares and a [how-to video](https://lolmayor.github.io/lorite-downloads/#watch).
 
 ## Install
-
-<a href="https://github.com/lolmayor/lorite-downloads/raw/main/docs/video.mp4"><img src="docs/cover.jpg" alt="Download the video: how to install and use Lorite" width="270"></a>
-
-[Download the video (2 minutes, with sound, 47 MB)](https://github.com/lolmayor/lorite-downloads/raw/main/docs/video.mp4). It shows an older version (0.9.3). A newer one will follow.<br>
-Voice acting by the creator's friends.
 
 1. Open [the newest release](../../releases/latest).
 2. Download **only** the file that starts with `Lorite-Setup`. Leave the other files: `update-….zip` is what
@@ -28,17 +30,19 @@ If Windows Security still warns about Lorite or removes it, please do not press 
 exception and do not bring the file back. Tell the person who gave you Lorite, with a screenshot of the
 warning (Windows Security, Protection history), so it can be reported to Microsoft.
 
-## Graphics cards
+## What you need
 
-Tried on an AMD card. It has not been fully tested on Nvidia cards yet.
+- **Windows.** Made and tried on Windows 11. Windows 10 has not been tried.
+- **A graphics card** is best. It was made on an AMD card. Nvidia has had less testing. Intel graphics are not
+  used for recording yet. Without a card that can record, the processor does it, and games can lose more FPS.
+- **Disk space:** about 50 MB for the app, plus room for your clips.
 
 ## Updates
 
-The app looks here by itself now and then, never while you play. When there is a new version, an
-**Update** button shows up. Press it: the app installs the update and opens again. Your clips and
-settings stay. An update is installed only when it carries the maker's signature.
+The app looks here by itself now and then, never while you play. An **Update** button shows up when there is a
+new version. Your clips and settings stay. An update is installed only when it carries the maker's signature.
 
 ## FFmpeg
 
-The app comes with FFmpeg (GPL; its licence comes with it). Its licence and a copy of its source are attached to
+The app comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to
 every release.
