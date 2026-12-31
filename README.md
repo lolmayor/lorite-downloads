@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="docs/watch.mp4"><img src="docs/media/banner.png" alt="Lorite. Press F8 and keep the last minute. A game clip recorder and editor for Windows." width="100%"></a>
+  <a href="../../releases/latest"><img src="docs/media/banner.png" alt="Lorite. Press F8 and keep the last minute. A game clip recorder and editor for Windows." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="docs/media/button-download.png" alt="Download for Windows" width="278"></a>
 </p>
 
-**[Watch how it works](docs/watch.mp4)** (2 minutes, with sound, made on version 0.9.3)
+**[Get the how-to video](docs/watch.mp4?raw=true)** (8 MB download, 2 minutes with sound, made on version 0.9.3)
 
 ## Install
 
