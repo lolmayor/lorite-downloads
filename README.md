@@ -42,6 +42,10 @@ warning (Windows Security, Protection history), so it can be reported to Microso
 The app looks here by itself now and then, never while you play. An **Update** button shows up when there is a
 new version. Your clips and settings stay. An update is installed only when it carries the maker's signature.
 
+## Reports
+
+Sending FPS numbers, problem reports and logs is **off** until you turn it on, in Settings, Report a bug.
+
 ## FFmpeg
 
 The app comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to
