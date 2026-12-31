@@ -4,12 +4,6 @@ A game clip recorder and editor for Windows. This page holds only the finished a
 
 ## Install
 
-![How to install Lorite](tutorial.gif)
-
-[Watch the full video](tutorial.mp4)
-
-### See how to install and use it
-
 <a href="https://github.com/lolmayor/lorite-downloads/raw/main/docs/video.mp4"><img src="docs/cover.jpg" alt="Download the video: how to install and use Lorite" width="270"></a>
 
 [Download the video (2 minutes, with sound, 47 MB)](https://github.com/lolmayor/lorite-downloads/raw/main/docs/video.mp4). It shows an older version (0.9.3). A newer one will follow.
