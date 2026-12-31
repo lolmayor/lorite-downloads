@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "lorite",
+    "public": "docs",
+    "ignore": ["**/.*", "video.mp4", "media/hero.mp4", "cover*.jpg", "media/banner.png", "media/button-*.png"]
+  }
+}
