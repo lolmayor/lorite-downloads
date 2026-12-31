@@ -1,17 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="pictures/logo-dark-page.png">
-    <img src="pictures/logo-light-page.png" alt="Lorite" width="420">
+    <source media="(max-width: 600px)" srcset="pictures/banner-phone.png">
+    <img src="pictures/banner-wide.png" alt="Lorite. Press F8 and keep the last minute. A game clip recorder and editor for Windows." width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <b>A game clip recorder and editor for Windows.</b><br>
+  <a href="../../releases/latest"><img src="pictures/download-button.png" alt="Download the newest version" width="280"></a>
+</p>
+
+<p align="center">
   Press <kbd>F8</kbd> and the last minute of your game is saved. This page holds only the finished app.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download the newest version</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#what-you-need">What you need</a> ·
   <a href="../../releases/latest">What's new</a> ·
