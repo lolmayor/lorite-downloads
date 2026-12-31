@@ -30,7 +30,7 @@ header .btn{min-height:40px;padding:0 18px;font-size:15px}
 .hero{position:relative;overflow:hidden;background:var(--violet)}
 .hero .w{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:center;padding-top:64px;padding-bottom:64px}
 /* The moving picture goes here: <video class="media" autoplay muted loop playsinline poster="media/hero.jpg" src="media/hero.mp4"></video> */
-.hero .media{position:absolute;left:52%;top:50%;width:760px;max-width:none;transform:translateY(-50%) perspective(1600px) rotateY(-12deg);border-radius:14px;box-shadow:0 40px 80px #12063f}
+.hero .media{position:absolute;left:53%;top:50%;width:620px;max-width:none;transform:translateY(-50%) perspective(1600px) rotateY(-12deg);border-radius:14px;box-shadow:0 40px 80px #12063f}
 h1{font-weight:900;font-size:clamp(44px,6.4vw,80px);line-height:1;letter-spacing:-.035em}
 h2{font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
 h3{font-weight:600;font-size:21px;margin-bottom:8px}
@@ -54,8 +54,9 @@ section{padding:88px 0;scroll-margin-top:48px}
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px;border-top:1px solid var(--line);padding-top:40px}
 .more p{color:var(--soft);font-size:15px}
 .band{background:var(--panel)}
-.watch{display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:center}
-video.tall{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#000;display:block}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:78vh;margin-top:32px;border-radius:18px;background:#000;object-fit:contain}
+.under{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;color:var(--soft);font-size:14px}
+.under .btn{min-height:44px;cursor:pointer;font:600 15px L,sans-serif}
 ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
 ol li{counter-increment:s;background:var(--panel);border-radius:16px;padding:28px;color:var(--soft)}
 ol li::before{content:counter(s);display:block;font-weight:900;font-size:40px;color:var(--lilac);line-height:1;margin-bottom:16px}
@@ -83,9 +84,8 @@ nav{display:none}header .btn{margin-left:auto}
 .hero .w{min-height:0;padding-top:48px;padding-bottom:28px}
 .hero .media{position:static;width:auto;max-width:calc(100% - 32px);display:block;margin:0 16px 40px;transform:none;height:auto}
 section{padding:56px 0}
-.row,.row.flip,.watch,.more,ol{grid-template-columns:1fr;gap:24px}
+.row,.row.flip,.more,ol{grid-template-columns:1fr;gap:24px}
 .row.flip img{order:2}
-.watch video{max-width:320px}
 dl div{grid-template-columns:1fr;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -115,38 +115,50 @@ dl div{grid-template-columns:1fr;gap:4px}
   <h2>From the moment to the chat</h2>
   <p class="lead">Save it, trim it and send it without leaving the app.</p>
   <div class="row">
-    <div><h3>It is already recording</h3><p>The last minute stays in memory, and F8 saves it. You can change the length and the key. It records the game, Discord and your microphone, and the microphone can be turned off. Long recordings, screenshots and your own keys for an app or a whole screen work too.</p></div>
-    <img src="media/clips.webp" alt="The clips window" width="1360" height="889" loading="lazy">
+    <div><h3>One key saves the last minute</h3><p>Lorite records while you play and keeps the last minute in memory. Press F8 and it is a clip. It records with your graphics card's video chip, and you can change the key and the length, up to 5 minutes.</p></div>
+    <img src="media/clips.webp" alt="The clips window, with clips of made-up games" width="1360" height="889" loading="lazy">
   </div>
   <div class="row flip">
     <img src="media/editor.webp" alt="The editor, with a clip's timeline" width="1360" height="889" loading="lazy">
-    <div><h3>Cut it in the app</h3><p>Trim, zoom, change the speed, add text, make the clip upright for phones, or make a GIF.</p></div>
+    <div><h3>An editor built in</h3><p>Trim, cut, zoom, change the speed, add text, make the clip upright for phones, or make a GIF.</p></div>
   </div>
   <div class="row">
-    <div><h3>Send it</h3><p>"Copy for Discord" makes a copy to paste into a chat. YouTube uploads and share links are there too, once you set them up.</p></div>
+    <div><h3>Share a link from your own cloud</h3><p>Put your own free Backblaze or Cloudflare storage behind it. Only the clips you press Share on go up. It stays within the free 10 GB by removing the oldest shared copies from the cloud. Cloudflare's storage asks for a card or PayPal; Backblaze does not.</p></div>
     <img class="small" src="media/share.webp" alt="A clip's panel with Edit clip, Share and Copy for Discord" width="359" height="380" loading="lazy">
   </div>
   <div class="more">
+    <div><h3>Game, Discord and microphone</h3><p>Your clips have the sound of the game, your friends and you. The microphone can be turned off.</p></div>
+    <div><h3>YouTube and Discord</h3><p>"Copy for Discord" makes a copy to paste into a chat. Upload to YouTube from the app once you set it up.</p></div>
     <div><h3>Bring your old clips</h3><p>Coming from Medal, ShadowPlay, AMD or SteelSeries? "Bring over clips" brings them in.</p></div>
-    <div><h3>Save by voice</h3><p>Say it instead of pressing a key. It is off until you switch it on.</p></div>
-    <div><h3>Quiet by default</h3><p>Sending FPS numbers, problem reports and logs is off until you turn it on, in Settings, Report a bug.</p></div>
   </div>
+  <p class="lead" style="margin-top:32px">You can also save by voice. It is off until you switch it on.</p>
 </div></section>
 
 <!-- speed chart: stays hidden until the test with all recorders has been run on a real PC -->
 <section id="speed" hidden></section>
 
 <section id="compare"><div class="w">
-<!--COMPARE-->
+  <h2>How it compares</h2>
+  <p class="lead">Features only, as each maker writes them. Several others record in higher quality and keep a longer replay than Lorite.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Lorite</th><th scope="col">Medal</th><th scope="col">NVIDIA App</th><th scope="col">AMD Software</th><th scope="col">SteelSeries GG</th><th scope="col">OBS Studio</th><th scope="col">Outplayed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>Free</td><td>Free; Premium is paid</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>Free, open source</td><td>Free with ads; $8.99 a month without</td></tr>
+<tr><th scope="row">Ads</th><td>None</td><td>On the free plan</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>On the free plan</td></tr>
+<tr><th scope="row">Watermark</th><td>None</td><td>Fixed on free clips</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>Can be turned off</td></tr>
+<tr><th scope="row">Longest instant replay</th><td>5 minutes</td><td>10 minutes</td><td>20 minutes</td><td>20 minutes</td><td>&ndash;</td><td>You set it; uses memory</td><td>10 minutes</td></tr>
+<tr><th scope="row">Highest recording</th><td>1440p, 120 FPS</td><td>4K, 144 FPS</td><td>4K 120 or 8K 30, recording by hand</td><td>2160p, 60 FPS</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><th scope="row">Editor</th><td>Built in</td><td>Built in</td><td>&ndash;</td><td>&ndash;</td><td>Trim in the app</td><td>&ndash;</td><td>Built in</td></tr>
+<tr><th scope="row">Works on</th><td>Windows 11 (10 not tried); made on AMD, less tested on Nvidia; no Intel graphics yet</td><td>Windows 10+; Nvidia, AMD, Intel</td><td>Nvidia cards</td><td>AMD cards</td><td>Windows 10+; Nvidia, AMD, Intel</td><td>Windows 10 and 11</td><td>Windows 10 and 11; Nvidia, AMD, Intel</td></tr>
+</tbody></table></div>
+  <p class="fine">A dash means we did not find it on the maker's page. Checked 31 December 2026; makers change their products. No speed numbers: our tests against them are not finished. Sources: <a href="https://medal.tv/features">Medal 1</a>, <a href="https://support.medal.tv/support/solutions/articles/48001218475-medal-premium-faq">Medal 2</a>, <a href="https://www.nvidia.com/en-us/software/nvidia-app/">NVIDIA App 1</a>, <a href="https://www.nvidia.com/en-us/geforce/guides/gfecnt/geforce-experience-shadowplay-is-now-share/">NVIDIA App 2</a>, <a href="https://www.amd.com/en/resources/support-articles/faqs/DH3-023.html">AMD Software</a>, <a href="https://steelseries.com/gg/moments">SteelSeries GG</a>, <a href="https://obsproject.com/">OBS Studio 1</a>, <a href="https://obsproject.com/forum/resources/how-to-setup-instant-replay-in-obs-studio.613/">OBS Studio 2</a>, <a href="https://outplayed.tv/">Outplayed 1</a>, <a href="https://outplayed.tv/premium">Outplayed 2</a>.</p>
 </div></section>
 
-<section id="watch" class="band"><div class="w watch">
-  <div>
-    <h2>Watch how</h2>
-    <p class="lead">Installing, saving, editing and sharing, in two minutes with sound. This video shows an older version (0.9.3). A newer one will follow.</p>
-    <p class="fine">Voice acting by the creator's friends.</p>
-  </div>
-  <video class="tall" controls playsinline preload="none" poster="cover.jpg" width="540" height="960" src="video.mp4"></video>
+<section id="watch" class="band"><div class="w">
+  <h2>Watch how</h2>
+  <p class="lead">Installing, saving, editing and sharing, in two minutes with sound. This video shows an older version (0.9.3). A newer one will follow.</p>
+  <video id="v" class="film" controls playsinline preload="none" poster="cover.jpg" width="1920" height="1080" src="video.mp4"></video>
+  <div class="under"><span>Voice acting by the creator's friends.</span><button type="button" class="btn quiet" id="full">Full screen</button></div>
 </div></section>
 
 <section id="install"><div class="w">
@@ -184,7 +196,7 @@ dl div{grid-template-columns:1fr;gap:4px}
 <script>
 var k=document.getElementById('f8'),t=document.getElementById('toast'),h;
 function save(){k.classList.add('down');t.textContent='\u2713 Clip saved (just a demo)';t.classList.add('on');setTimeout(function(){k.classList.remove('down')},150);clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800)}
-k.onclick=save;addEventListener('keydown',function(e){if(e.key==='F8'){e.preventDefault();save()}});
+k.onclick=save;document.getElementById('full').onclick=function(){var v=document.getElementById('v');(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen).call(v)};addEventListener('keydown',function(e){if(e.key==='F8'){e.preventDefault();save()}});
 </script>
 </body>
 </html>
