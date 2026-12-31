@@ -1,26 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lorite help</title>
 <meta name="description" content="Lorite, a free game clip recorder and editor for Windows. Press F8 to keep the last minute.">
 <link rel="icon" type="image/svg+xml" href="media/favicon.svg"><link rel="apple-touch-icon" href="media/touch.png">
-<meta property="og:title" content="Lorite"><meta property="og:description" content="Press F8 and keep the last minute of your game."><meta property="og:image" content="https://lolmayor.github.io/lorite-downloads/media/preview.jpg"><meta name="twitter:card" content="summary_large_image"><style>
-@font-face{font-family:I;src:url(media/inter-Regular.woff2);font-weight:400}@font-face{font-family:I;src:url(media/inter-SemiBold.woff2);font-weight:600}@font-face{font-family:I;src:url(media/inter-Black.woff2);font-weight:900}
-*{margin:0;padding:0;box-sizing:border-box}body{font:18px/1.5 I,sans-serif;background:var(--bg);color:var(--fg)}
-img{display:block;max-width:100%}h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.04}
-.w{max-width:1180px;margin:0 auto;padding:0 32px}a{color:inherit}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--ac);color:var(--on);font-weight:600;text-decoration:none}
-.btn:focus-visible,summary:focus-visible,.film:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
-.film{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#000;color:#fff;font:inherit}
-.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:#fff}
-.play:after{content:"";position:absolute;left:38px;top:29px;border:19px solid transparent;border-left:30px solid #111;border-right:0}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:15px}
-.me{background:var(--me);font-weight:600}.no{color:var(--dim)}
-details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}.fine{font-size:14px;color:var(--dim)}
-.steps{display:flex;flex-wrap:wrap;gap:16px 48px;list-style:none;counter-reset:s;font-weight:600}.steps li{counter-increment:s;display:flex;align-items:center;gap:12px}
-.steps li:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--on)}
-footer{padding:28px 0;font-size:15px;color:var(--dim)}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-:root{--bg:#121119;--fg:#f4f2fa;--dim:#a9a5b8;--line:#322f42;--me:#2a2350;--ac:#c6f24e;--on:#141a02}
-main{max-width:820px;margin:0 auto;padding-bottom:48px}section{padding:28px 0;border-top:1px solid var(--line)}section .w{padding:0}h1{font-size:40px;margin:20px 0 8px}h2{font-size:26px;margin-bottom:12px}dt{font-weight:600;margin-top:12px}p{margin-top:8px}.back{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:760px){.w{padding:0 20px}.scroll{overflow-x:auto}table{min-width:620px}}
-</style></head><body>
+<meta property="og:title" content="Lorite"><meta property="og:description" content="Press F8 and keep the last minute of your game."><meta property="og:image" content="https://lorite.web.app/media/preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="help.css"></head><body>
 <main class="w"><a class="back" href="./">Back to Lorite</a><h1>Help</h1>
 <section id="need"><div class="w">
   <h2>What you need</h2>
@@ -34,9 +15,9 @@ main{max-width:820px;margin:0 auto;padding-bottom:48px}section{padding:28px 0;bo
 <section id="warnings"><div class="w">
   <h2>Windows warnings and updates</h2>
   <details open><summary>Before you install: update your antivirus</summary><p>In <b>Windows Security</b>, open <b>Virus &amp; threat protection</b>, then <b>Protection updates</b>, and press <b>Check for updates</b>. An old one can flag new apps by mistake. Lorite is new and not signed yet, so this may help. It is no promise.</p></details>
-  <details><summary>A blue screen says the app is unknown</summary><p>If this page's link came straight from the person who gave you the app, press <b>More info</b>, then <b>Run anyway</b>. If it did not, do not run it.</p></details>
-  <details><summary>Windows Security warns about Lorite or removes it</summary><p>Please do not press Allow, do not add an exception and do not bring the file back. Tell the person who gave you Lorite, with a screenshot of the warning (Windows Security, Protection history), so it can be reported to Microsoft.</p></details>
+  <details open><summary>A blue screen says the app is unknown</summary><p>If this page's link came straight from the person who gave you the app, press <b>More info</b>, then <b>Run anyway</b>. If it did not, do not run it.</p></details>
+  <details open><summary>Windows Security warns about Lorite or removes it</summary><p>Please do not press Allow, do not add an exception and do not bring the file back. Tell the person who gave you Lorite, with a screenshot of the warning (Windows Security, Protection history), so it can be reported to Microsoft.</p></details>
   <details><summary>How updates work</summary><p>The app looks for a new version now and then, never while you play. An <b>Update</b> button shows up, and you can read what is new first. Your clips and settings stay. An update is installed only when it carries the maker's signature.</p></details>
   <details><summary>What's new</summary><p>Each version's notes are on <a href="https://github.com/lolmayor/lorite-downloads/releases/latest">the newest release</a>.</p></details>
 </div></section>
-<section><h2>Reports</h2><p>Sending FPS numbers, problem reports and logs is <b>off</b> until you turn it on, in Settings, Report a bug.</p></section><section><h2>Had a SADSTAR Clips test version?</h2><p>Install over it. Your clips and settings stay.</p></section><section><h2>Share links</h2><p>Free, with a Backblaze and a Cloudflare account, no card. <a href="https://github.com/lolmayor/lorite-downloads/blob/main/backblaze-setup.md">The setup steps</a>.</p><p><a href="https://nazmur.pages.dev/lorite/">About Lorite</a></p></section><section><h2>Licenses</h2><p>Lorite comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to <a href="https://github.com/lolmayor/lorite-downloads/releases">every release</a>. The Inter font: <a href="media/FONT-LICENSE.txt">its license</a>. This site has no trackers. Only the video may load from GitHub.</p></section></main></body></html>
+<section><h2>Reports</h2><p>Sending FPS numbers, problem reports and logs is <b>off</b> until you turn it on, in Settings, Report a bug.</p></section><section><h2>Had a SADSTAR Clips test version?</h2><p>Install over it. Your clips and settings stay.</p></section><section><h2>Share links</h2><p>Free, with a Backblaze and a Cloudflare account, no card. <a href="https://github.com/lolmayor/lorite-downloads/blob/main/backblaze-setup.md">The setup steps</a>.</p><p><a href="https://nazmur.pages.dev/lorite/">About Lorite</a></p></section><section><h2>Licenses</h2><p>Lorite comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to <a href="https://github.com/lolmayor/lorite-downloads/releases">every release</a>. The Inter font: <a href="media/FONT-LICENSE.txt">its license</a>. This site has no trackers. It asks GitHub which setup file is newest, and the download comes from GitHub.</p></section></main></body></html>
