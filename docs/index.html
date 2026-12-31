@@ -1,202 +1,44 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lorite: press F8, keep the last minute</title>
-<meta name="description" content="A game clip recorder and editor for Windows.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23532ffd'/%3E%3Cpath d='M10 7h5l-3 13h10l-1 5H6z' fill='%23fff'/%3E%3C/svg%3E">
-<style>
-@font-face{font-family:L;font-weight:400;font-display:swap;src:url(media/inter-Regular.woff2)}
-@font-face{font-family:L;font-weight:600;font-display:swap;src:url(media/inter-SemiBold.woff2)}
-@font-face{font-family:L;font-weight:900;font-display:swap;src:url(media/inter-Black.woff2)}
-:root{--ink:#0d0a1c;--panel:#17122e;--line:#2c2550;--text:#f4f2ff;--soft:#b7b0d6;--violet:#532ffd;--lilac:#b9a8ff;--saved:#4ade80}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--text);font:17px/1.6 L,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-a{color:var(--lilac)}
-:focus-visible{outline:3px solid var(--saved);outline-offset:3px}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:5;background:rgba(13,10,28,.92);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:28px;height:64px}
-header img{height:28px;display:block}
-nav{display:flex;gap:24px;margin-left:auto}
-nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0}
-nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;background:var(--violet);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 4px 0 #2d179b}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #2d179b}
-.btn.quiet{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--text)}
-header .btn{min-height:40px;padding:0 18px;font-size:15px}
-.hero{position:relative;overflow:hidden;background:var(--violet)}
-.hero .w{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:center;padding-top:64px;padding-bottom:64px}
-/* The moving picture goes here: <video class="media" autoplay muted loop playsinline poster="media/hero.jpg" src="media/hero.mp4"></video> */
-.hero .media{position:absolute;left:53%;top:50%;width:620px;height:auto;max-width:none;transform:translateY(-50%) perspective(1600px) rotateY(-12deg);border-radius:14px;box-shadow:0 40px 80px #12063f}
-h1{font-weight:900;font-size:clamp(44px,6.4vw,80px);line-height:1;letter-spacing:-.035em}
-h2{font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
-h3{font-weight:600;font-size:21px;margin-bottom:8px}
-.hero p{margin:24px 0 32px;max-width:440px;font-size:19px;color:#e6e0ff}
-.hero .btn{background:#fff;color:#17103a}
-.hero .btn.quiet{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
-.actions{display:flex;flex-wrap:wrap;gap:14px}
-.hero small{display:block;margin-top:18px;color:#e6e0ff;font-size:14px}
-.try{display:flex;align-items:center;gap:14px;margin-top:40px;font-size:15px;color:#e6e0ff}
-.key{font:900 22px L,sans-serif;width:68px;height:62px;border:0;border-radius:14px;background:#fff;color:#17103a;box-shadow:0 7px 0 #17103a;cursor:pointer}
-.key.down{transform:translateY(5px);box-shadow:0 2px 0 #17103a}
-.toast{position:fixed;left:20px;top:80px;z-index:9;background:#0f0f14;color:var(--saved);border:2px solid var(--saved);border-radius:14px;padding:12px 22px;font-weight:600;opacity:0;transform:translateX(-30px);pointer-events:none;transition:.25s}
-.toast.on{opacity:1;transform:none}
-section{padding:88px 0;scroll-margin-top:48px}
-.lead{color:var(--soft);max-width:620px}
-.row{display:grid;grid-template-columns:5fr 8fr;gap:56px;align-items:center;margin-top:64px}
-.row.flip{grid-template-columns:8fr 5fr}
-.row p{color:var(--soft)}
-.row img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
-.row img.small{max-width:380px;justify-self:center}
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px;border-top:1px solid var(--line);padding-top:40px}
-.more p{color:var(--soft);font-size:15px}
-.band{background:var(--panel)}
-.film{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:78vh;margin-top:32px;border-radius:18px;background:#000;object-fit:contain}
-.under{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;color:var(--soft);font-size:14px}
-.under .btn{min-height:44px;cursor:pointer;font:600 15px L,sans-serif}
-ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
-ol li{counter-increment:s;background:var(--panel);border-radius:16px;padding:28px;color:var(--soft)}
-ol li::before{content:counter(s);display:block;font-weight:900;font-size:40px;color:var(--lilac);line-height:1;margin-bottom:16px}
-ol b,details b{color:var(--text)}
-dl{margin-top:28px;border-top:1px solid var(--line)}
-dl div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:600}dd{color:var(--soft)}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;padding:20px 0;min-height:48px}
-details p{color:var(--soft);padding-bottom:20px;max-width:720px}
-.scroll{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:16px}
-table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px;line-height:1.45}
-th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-tr:last-child>*{border-bottom:0}
-thead th{font-weight:600;font-size:15px}
-tbody th{font-weight:600;position:sticky;left:0;background:var(--ink)}
-thead th:first-child{position:sticky;left:0;background:var(--ink)}
-td{color:var(--soft)}
-td:nth-child(2),th:nth-child(2){background:#1d1542;color:var(--text)}
-.fine{font-size:13px;color:var(--soft);margin-top:16px}
-footer{border-top:1px solid var(--line);padding:48px 0 64px;color:var(--soft);font-size:14px}
-footer p{margin-bottom:12px;max-width:760px}
-@media(max-width:900px){
-nav{display:none}header .btn{margin-left:auto}
-.hero .w{min-height:0;padding-top:48px;padding-bottom:28px}
-.hero .media{position:static;width:auto;max-width:calc(100% - 32px);display:block;margin:0 16px 40px;transform:none;height:auto}
-section{padding:56px 0}
-.row,.row.flip,.more,ol{grid-template-columns:1fr;gap:24px}
-.row.flip img{order:2}
-dl div{grid-template-columns:1fr;gap:4px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<header><div class="w">
-  <img src="media/logo-dark-page.png" alt="Lorite">
-  <nav><a href="#features">Features</a><a href="#compare">Compare</a><a href="#watch">Video</a><a href="#install">Install</a><a href="#help">Questions</a></nav>
-  <a class="btn" href="https://github.com/lolmayor/lorite-downloads/releases/latest">Download</a>
-</div></header>
-<div class="toast" role="status" id="toast"></div>
-
-<main>
-<div class="hero">
-  <div class="w">
-    <h1>Press F8.<br>Keep the<br>last minute.</h1>
-    <p>A game clip recorder and editor for Windows. It records while you play.</p>
-    <div class="actions"><a class="btn" href="https://github.com/lolmayor/lorite-downloads/releases/latest">Download for Windows</a><a class="btn quiet" href="#watch">Watch how</a></div>
-    <small>About 50 MB, plus room for your clips. Nothing to sign up for.</small>
-    <div class="try"><button class="key" id="f8" type="button">F8</button><span>Try the key. In the app it saves your clip.</span></div>
-  </div>
-  <img class="media" src="media/clips.webp" alt="The clips window, with clips of made-up games" width="1360" height="889">
-</div>
-
-<section id="features"><div class="w">
-  <h2>From the moment to the chat</h2>
-  <p class="lead">Save it, trim it and send it without leaving the app.</p>
-  <div class="row">
-    <div><h3>One key saves the last minute</h3><p>Lorite records while you play and keeps the last minute in memory. Press F8 and it is a clip. It records with your graphics card's video chip, and you can change the key and the length, up to 5 minutes.</p></div>
-    <img src="media/clips.webp" alt="The clips window, with clips of made-up games" width="1360" height="889" loading="lazy">
-  </div>
-  <div class="row flip">
-    <img src="media/editor.webp" alt="The editor, with a clip's timeline" width="1360" height="889" loading="lazy">
-    <div><h3>An editor built in</h3><p>Trim, cut, zoom, change the speed, add text, make the clip upright for phones, or make a GIF.</p></div>
-  </div>
-  <div class="row">
-    <div><h3>Share a link from your own cloud</h3><p>Put your own free Backblaze or Cloudflare storage behind it. Only the clips you press Share on go up. It stays within the free 10 GB by removing the oldest shared copies from the cloud. Cloudflare's storage asks for a card or PayPal; Backblaze does not.</p></div>
-    <img class="small" src="media/share.webp" alt="A clip's panel with Edit clip, Share and Copy for Discord" width="359" height="380" loading="lazy">
-  </div>
-  <div class="more">
-    <div><h3>Game, Discord and microphone</h3><p>Your clips have the sound of the game, your friends and you. The microphone can be turned off.</p></div>
-    <div><h3>YouTube and Discord</h3><p>"Copy for Discord" makes a copy to paste into a chat. Upload to YouTube from the app once you set it up.</p></div>
-    <div><h3>Bring your old clips</h3><p>Coming from Medal, ShadowPlay, AMD or SteelSeries? "Bring over clips" brings them in.</p></div>
-  </div>
-  <p class="lead" style="margin-top:32px">You can also save by voice. It is off until you switch it on.</p>
-</div></section>
-
-<!-- speed chart: stays hidden until the test with all recorders has been run on a real PC -->
-<section id="speed" hidden></section>
-
-<section id="compare"><div class="w">
-  <h2>How it compares</h2>
-  <p class="lead">Features only, as each maker writes them. Several others record in higher quality and keep a longer replay than Lorite.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
-<thead><tr><th scope="col"></th><th scope="col">Lorite</th><th scope="col">Medal</th><th scope="col">NVIDIA App</th><th scope="col">AMD Software</th><th scope="col">SteelSeries GG</th><th scope="col">OBS Studio</th><th scope="col">Outplayed</th></tr></thead>
-<tbody>
-<tr><th scope="row">Price</th><td>Free</td><td>Free; Premium is paid</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>Free, open source</td><td>Free with ads; $8.99 a month without</td></tr>
-<tr><th scope="row">Ads</th><td>None</td><td>On the free plan</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>On the free plan</td></tr>
-<tr><th scope="row">Watermark</th><td>None</td><td>Fixed on free clips</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>Can be turned off</td></tr>
-<tr><th scope="row">Longest instant replay</th><td>5 minutes</td><td>10 minutes</td><td>20 minutes</td><td>20 minutes</td><td>&ndash;</td><td>You set it; uses memory</td><td>10 minutes</td></tr>
-<tr><th scope="row">Highest recording</th><td>1440p, 120 FPS</td><td>4K, 144 FPS</td><td>4K 120 or 8K 30, recording by hand</td><td>2160p, 60 FPS</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
-<tr><th scope="row">Editor</th><td>Built in</td><td>Built in</td><td>&ndash;</td><td>&ndash;</td><td>Trim in the app</td><td>&ndash;</td><td>Built in</td></tr>
-<tr><th scope="row">Works on</th><td>Windows 11 (10 not tried); made on AMD, less tested on Nvidia; no Intel graphics yet</td><td>Windows 10+; Nvidia, AMD, Intel</td><td>Nvidia cards</td><td>AMD cards</td><td>Windows 10+; Nvidia, AMD, Intel</td><td>Windows 10 and 11</td><td>Windows 10 and 11; Nvidia, AMD, Intel</td></tr>
-</tbody></table></div>
-  <p class="fine">A dash means we did not find it on the maker's page. Checked 31 December 2026; makers change their products. No speed numbers: our tests against them are not finished. Sources: <a href="https://medal.tv/features">Medal 1</a>, <a href="https://support.medal.tv/support/solutions/articles/48001218475-medal-premium-faq">Medal 2</a>, <a href="https://www.nvidia.com/en-us/software/nvidia-app/">NVIDIA App 1</a>, <a href="https://www.nvidia.com/en-us/geforce/guides/gfecnt/geforce-experience-shadowplay-is-now-share/">NVIDIA App 2</a>, <a href="https://www.amd.com/en/resources/support-articles/faqs/DH3-023.html">AMD Software</a>, <a href="https://steelseries.com/gg/moments">SteelSeries GG</a>, <a href="https://obsproject.com/">OBS Studio 1</a>, <a href="https://obsproject.com/forum/resources/how-to-setup-instant-replay-in-obs-studio.613/">OBS Studio 2</a>, <a href="https://outplayed.tv/">Outplayed 1</a>, <a href="https://outplayed.tv/premium">Outplayed 2</a>.</p>
-</div></section>
-
-<section id="watch" class="band"><div class="w">
-  <h2>Watch how</h2>
-  <p class="lead">Installing, saving, editing and sharing, in two minutes with sound. This video shows an older version (0.9.3). A newer one will follow.</p>
-  <video id="v" class="film" controls playsinline preload="none" poster="cover-wide.jpg" width="1920" height="1080" src="video.mp4"></video>
-  <div class="under"><span>Voice acting by the creator's friends.</span><button type="button" class="btn quiet" id="full">Full screen</button></div>
-</div></section>
-
-<section id="install"><div class="w">
-  <h2>Install in three steps</h2>
-  <ol>
-    <li>Open <a href="https://github.com/lolmayor/lorite-downloads/releases/latest">the newest release</a>.</li>
-    <li>Download <b>only</b> the file that starts with <b>Lorite-Setup</b>. Leave the others: the app fetches those by itself.</li>
-    <li>Run it. Had a SADSTAR Clips test version? Install over it; your clips and settings stay.</li>
-  </ol>
-</div></section>
-
-<section id="need"><div class="w">
-  <h2>What you need</h2>
-  <dl>
-    <div><dt>Windows</dt><dd>Lorite is made and tried on Windows 11. Windows 10 has not been tried.</dd></div>
-    <div><dt>Graphics card</dt><dd>Best with one. It was made on an AMD card. Nvidia has had less testing, mostly one card (RTX 5070 Ti). Intel graphics are not used for recording yet. Without a card that can record, the processor does it, and games can lose more FPS.</dd></div>
-    <div><dt>Disk space</dt><dd>About 50 MB for the app, plus room for your clips. The setup shows what it needs.</dd></div>
-  </dl>
-</div></section>
-
-<section id="help"><div class="w">
-  <h2>Windows warnings and updates</h2>
-  <details open><summary>Before you install: update your antivirus</summary><p>In <b>Windows Security</b>, open <b>Virus &amp; threat protection</b>, then <b>Protection updates</b>, and press <b>Check for updates</b>. An old one can flag new apps by mistake. Lorite is new and not signed yet, so this may help. It is no promise.</p></details>
-  <details><summary>A blue screen says the app is unknown</summary><p>If this page's link came straight from the person who gave you the app, press <b>More info</b>, then <b>Run anyway</b>. If it did not, do not run it.</p></details>
-  <details><summary>Windows Security warns about Lorite or removes it</summary><p>Please do not press Allow, do not add an exception and do not bring the file back. Tell the person who gave you Lorite, with a screenshot of the warning (Windows Security, Protection history), so it can be reported to Microsoft.</p></details>
-  <details><summary>How updates work</summary><p>The app looks for a new version now and then, never while you play. An <b>Update</b> button shows up, and you can read what is new first. Your clips and settings stay. An update is installed only when it carries the maker's signature.</p></details>
-  <details><summary>What's new</summary><p>Each version's notes are on <a href="https://github.com/lolmayor/lorite-downloads/releases/latest">the newest release</a>.</p></details>
-</div></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lorite</title>
+<meta name="description" content="Lorite, a free game clip recorder and editor for Windows. Press F8 to keep the last minute."><style>
+@font-face{font-family:I;src:url(media/inter-Regular.woff2);font-weight:400}@font-face{font-family:I;src:url(media/inter-SemiBold.woff2);font-weight:600}@font-face{font-family:I;src:url(media/inter-Black.woff2);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}body{font:18px/1.5 I,sans-serif;background:var(--bg);color:var(--fg)}
+img{display:block;max-width:100%}h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.04}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--ac);color:var(--on);font-weight:600;text-decoration:none}
+.btn:focus-visible,summary:focus-visible,.film:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.film{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#000;color:#fff;font:inherit}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:#fff}
+.play:after{content:"";position:absolute;left:38px;top:29px;border:19px solid transparent;border-left:30px solid #111;border-right:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:15px}
+.me{background:var(--me);font-weight:600}.no{color:var(--dim)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}.fine{font-size:14px;color:var(--dim)}
+.steps{display:flex;flex-wrap:wrap;gap:16px 48px;list-style:none;counter-reset:s;font-weight:600}.steps li{counter-increment:s;display:flex;align-items:center;gap:12px}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--on)}
+footer{padding:28px 0;font-size:15px;color:var(--dim)}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+:root{--bg:#121119;--fg:#f4f2fa;--dim:#a9a5b8;--line:#322f42;--me:#2a2350;--ac:#c6f24e;--on:#141a02}
+body{padding-top:20px}.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;max-width:1400px;margin:0 auto;padding:0 20px}
+.t{background:#1d1b28;border-radius:20px;overflow:hidden;position:relative}
+.say{grid-column:span 4;padding:36px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px}.logo{height:30px}h1{font-size:clamp(40px,4vw,58px)}
+.big{grid-column:span 8;background:#000;display:flex;align-items:center}video.v{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.over{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;color:#fff;font:600 15px I,sans-serif}.over span:last-child{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.72);padding:6px 12px;border-radius:8px}
+.over:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.f{grid-column:span 4;height:330px;display:flex;flex-direction:column}.art{flex:1;min-height:0;padding:16px 16px 0}.art img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+h3{font-size:22px;padding:18px 22px}h2{font-size:28px;margin-bottom:8px}
+kbd{font:900 .8em I,sans-serif;border:2px solid var(--ac);border-bottom-width:5px;border-radius:8px;padding:0 8px;color:var(--ac)}
+.cmp{grid-column:span 12;padding:28px}.inst{grid-column:span 12;padding:24px 28px}.cmp details .scroll{margin-top:16px}.cmp details p{margin-top:12px}thead td{border-bottom:1px solid var(--line)}
+footer{max-width:1400px;margin:0 auto}footer .w{max-width:none}
+@media(max-width:900px){.g>*{grid-column:span 12}.g>.say,.g>.big,.g>.f,.g>.cmp,.g>.inst{grid-column:span 12}.say{padding:28px;gap:28px}.f{height:300px}.cmp,.inst{padding:20px}.cmp{padding:20px 12px}.cmp table{min-width:0;font-size:13px}.cmp th,.cmp td{padding:10px 4px;overflow-wrap:normal}.cmp thead th{font-size:12px}.cmp .fine a{display:inline-block;padding:6px 0}}
+@media(max-width:760px){.w{padding:0 20px}.scroll{overflow-x:auto}table{min-width:620px}}
+</style></head><body>
+<main class="g">
+<div class="t say"><img class="logo" src="media/logo-dark-page.png" alt="Lorite"><h1>That was<br>crazy.<br>Press <kbd>F8</kbd>.</h1><div><a class="btn" href="https://github.com/lolmayor/lorite-downloads/releases/latest">Download for Windows</a><p class="fine" style="margin-top:12px">Free. Keeps your last minute.</p></div></div>
+<div class="t big" id="watch"><video class="v" id="v" controls playsinline preload="none" poster="media/poster.webp" src="video.mp4"></video><button class="over" id="play" type="button" aria-label="Watch the video, two minutes with sound"><span class="play"></span><span>Watch how (version 0.9.3)</span></button></div>
+<div class="t f"><div class="art"><img src="media/clip.webp" alt="A made-up racing game"></div><h3>The last minute, saved.</h3></div>
+<div class="t f"><div class="art"><img src="media/editor.webp" alt="The editor with a clip's timeline" style="object-position:left top"></div><h3>Cut it in the app.</h3></div>
+<div class="t f"><div class="art"><img src="media/share.webp" alt="A clip with Share and Copy for Discord" style="object-fit:contain"></div><h3>Share a link from your own cloud.</h3></div>
+<section class="t cmp"><h2>Compare</h2><div class="scroll" tabindex="0" role="region" aria-label="Comparison"><table><thead><tr><td></td><th scope="col" class="me">Lorite</th><th scope="col">Medal</th><th scope="col">NVIDIA App</th><th scope="col">AMD Software</th></tr></thead><tbody><tr><th scope="row">No ads</th><td class="me">✓</td><td>Free plan has ads</td><td><span class="no">Not listed</span></td><td><span class="no">Not listed</span></td></tr><tr><th scope="row">No watermark</th><td class="me">✓</td><td>On free clips</td><td><span class="no">Not listed</span></td><td><span class="no">Not listed</span></td></tr><tr><th scope="row">Editor in the app</th><td class="me">✓</td><td>✓</td><td><span class="no">Not listed</span></td><td><span class="no">Not listed</span></td></tr><tr><th scope="row">Longest replay</th><td class="me">5 min</td><td>10 min</td><td>20 min</td><td>20 min</td></tr></tbody></table></div><details><summary>Show more</summary><div class="scroll" tabindex="0" role="region" aria-label="Comparison"><table><thead><tr><td></td><th scope="col" class="me">Lorite</th><th scope="col">Medal</th><th scope="col">NVIDIA App</th><th scope="col">AMD Software</th></tr></thead><tbody><tr><th scope="row">Price</th><td class="me">Free</td><td>Free; Premium is paid</td><td><span class="no">Not listed</span></td><td><span class="no">Not listed</span></td></tr><tr><th scope="row">Best recording</th><td class="me">1440p 120</td><td>4K 144</td><td>4K 120, or 8K 30 by hand</td><td>2160p 60</td></tr><tr><th scope="row">Works on</th><td class="me">Windows 11; made on AMD, less tested on Nvidia, no Intel yet</td><td>Windows 10+; Nvidia, AMD, Intel</td><td>Nvidia cards</td><td>AMD cards</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="Comparison"><table><thead><tr><td></td><th scope="col" class="me">Lorite</th><th scope="col">SteelSeries GG</th><th scope="col">OBS Studio</th><th scope="col">Outplayed</th></tr></thead><tbody><tr><th scope="row">Price</th><td class="me">Free</td><td><span class="no">Not listed</span></td><td>Free</td><td>Free with ads, or $8.99 a month</td></tr><tr><th scope="row">Editor in the app</th><td class="me">✓</td><td>Trim only</td><td><span class="no">Not listed</span></td><td>✓</td></tr><tr><th scope="row">Longest replay</th><td class="me">5 min</td><td><span class="no">Not listed</span></td><td>You set it</td><td>10 min</td></tr></tbody></table></div><p class="fine">Features only, from each maker's own pages, checked 31 December 2026. No speed numbers: that test is not finished. Those names belong to their owners, who have nothing to do with Lorite. Sources: <a href="https://medal.tv/features">Medal 1</a>, <a href="https://support.medal.tv/support/solutions/articles/48001218475-medal-premium-faq">Medal 2</a>, <a href="https://www.nvidia.com/en-us/software/nvidia-app/">NVIDIA App 1</a>, <a href="https://www.nvidia.com/en-us/geforce/guides/gfecnt/geforce-experience-shadowplay-is-now-share/">NVIDIA App 2</a>, <a href="https://www.amd.com/en/resources/support-articles/faqs/DH3-023.html">AMD Software</a>, <a href="https://steelseries.com/gg/moments">SteelSeries GG</a>, <a href="https://obsproject.com/">OBS Studio 1</a>, <a href="https://obsproject.com/forum/resources/how-to-setup-instant-replay-in-obs-studio.613/">OBS Studio 2</a>, <a href="https://outplayed.tv/">Outplayed 1</a>, <a href="https://outplayed.tv/premium">Outplayed 2</a>.</p></details></section>
+<section class="t inst"><ol class="steps"><li>Download the Lorite-Setup file</li><li>Run it</li><li>Press F8 in a game</li></ol></section>
 </main>
-
-<footer><div class="w">
-  <p>Lorite comes with FFmpeg (GPL; its license comes with it). Its license and a copy of its source are attached to <a href="https://github.com/lolmayor/lorite-downloads/releases">every release</a>.</p>
-  <p>The pictures show made-up games. This site loads nothing from other sites and has no trackers. Medal, Nvidia, ShadowPlay, AMD, SteelSeries, OBS and Outplayed are names of their owners, who have nothing to do with Lorite.</p>
-</div></footer>
-<script>
-var k=document.getElementById('f8'),t=document.getElementById('toast'),h;
-function save(){k.classList.add('down');t.textContent='\u2713 Clip saved (just a demo)';t.classList.add('on');setTimeout(function(){k.classList.remove('down')},150);clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800)}
-k.onclick=save;document.getElementById('full').onclick=function(){var v=document.getElementById('v');(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen).call(v)};addEventListener('keydown',function(e){if(e.key==='F8'){e.preventDefault();save()}});
-</script>
-</body>
-</html>
+<footer><div class="w"><span>The pictures show made-up games. Video voices: the creator's friends.</span><a href="help.html">Help: Windows warnings, what you need, updates, licenses</a></div></footer>
+<script>var v=document.getElementById('v'),p=document.getElementById('play');v.controls=false;p.onclick=function(){v.play();v.focus()};v.addEventListener('play',function(){p.hidden=true;v.controls=true})</script>
+</body></html>
