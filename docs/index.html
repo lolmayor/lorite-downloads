@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lorite</title>
-<meta name="description" content="Lorite, a free game clip recorder and editor for Windows. Press F8 to keep the last minute."><style>
+<meta name="description" content="Lorite, a free game clip recorder and editor for Windows. Press F8 to keep the last minute.">
+<link rel="icon" type="image/svg+xml" href="media/favicon.svg"><link rel="apple-touch-icon" href="media/touch.png">
+<meta property="og:title" content="Lorite"><meta property="og:description" content="Press F8 and keep the last minute of your game."><meta property="og:image" content="https://lolmayor.github.io/lorite-downloads/media/preview.jpg"><meta name="twitter:card" content="summary_large_image"><style>
 @font-face{font-family:I;src:url(media/inter-Regular.woff2);font-weight:400}@font-face{font-family:I;src:url(media/inter-SemiBold.woff2);font-weight:600}@font-face{font-family:I;src:url(media/inter-Black.woff2);font-weight:900}
 *{margin:0;padding:0;box-sizing:border-box}body{font:18px/1.5 I,sans-serif;background:var(--bg);color:var(--fg)}
 img{display:block;max-width:100%}h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.04}
@@ -18,7 +20,7 @@ footer{padding:28px 0;font-size:15px;color:var(--dim)}footer .w{display:flex;jus
 :root{--bg:#121119;--fg:#f4f2fa;--dim:#a9a5b8;--line:#322f42;--me:#2a2350;--ac:#c6f24e;--on:#141a02}
 body{padding-top:20px}.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;max-width:1400px;margin:0 auto;padding:0 20px}
 .t{background:#1d1b28;border-radius:20px;overflow:hidden;position:relative}
-.say{grid-column:span 4;padding:36px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px}.logo{height:30px}h1{font-size:clamp(40px,4vw,58px)}
+.say{grid-column:span 4;padding:36px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px}.logo{height:48px}h1{font-size:clamp(40px,4vw,58px)}
 .big{grid-column:span 8;background:#000;display:flex;align-items:center}video.v{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
 .over{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;color:#fff;font:600 15px I,sans-serif}.over span:last-child{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.72);padding:6px 12px;border-radius:8px}
 .over:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -31,7 +33,7 @@ footer{max-width:1400px;margin:0 auto}footer .w{max-width:none}
 @media(max-width:760px){.w{padding:0 20px}.scroll{overflow-x:auto}table{min-width:620px}}
 </style></head><body>
 <main class="g">
-<div class="t say"><img class="logo" src="media/logo-dark-page.png" alt="Lorite"><h1>That was<br>crazy.<br>Press <kbd>F8</kbd>.</h1><div><a class="btn" href="https://github.com/lolmayor/lorite-downloads/releases/latest">Download for Windows</a><p class="fine" style="margin-top:12px">Free. Keeps your last minute.</p></div></div>
+<div class="t say"><img class="logo" src="media/logo.svg" alt="Lorite"><h1>That was<br>crazy.<br>Press <kbd>F8</kbd>.</h1><div><a class="btn" href="https://github.com/lolmayor/lorite-downloads/releases/latest">Download for Windows</a><p class="fine" style="margin-top:12px">Free. Keeps your last minute.</p></div></div>
 <div class="t big" id="watch"><video class="v" id="v" controls playsinline preload="none" poster="media/poster.webp" src="https://lolmayor.github.io/lorite-downloads/video.mp4"></video><button class="over" id="play" type="button" aria-label="Watch the video, two minutes with sound"><span class="play"></span><span>Watch how (version 0.9.3)</span></button></div>
 <div class="t f"><div class="art"><img src="media/clip.webp" alt="A made-up racing game"></div><h3>The last minute, saved.</h3></div>
 <div class="t f"><div class="art"><img src="media/editor.webp" alt="The editor with a clip's timeline" style="object-position:left top"></div><h3>Cut it in the app.</h3></div>
