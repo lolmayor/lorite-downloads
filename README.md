@@ -6,6 +6,8 @@
   <a href="../../releases/latest"><img src="docs/media/button-download.png" alt="Download for Windows" width="278"></a>
 </p>
 
+<p align="center"><b>Website: <a href="https://lorite.web.app">lorite.web.app</a></b></p>
+
 **[Get the how-to video](docs/video.mp4?raw=true)** (1080p, 45 MB download, 2 minutes with sound, made on version 0.9.3)
 
 ## Install
