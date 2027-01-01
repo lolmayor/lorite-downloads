@@ -104,7 +104,7 @@ details p{color:var(--soft);padding-bottom:18px}
   .hero{padding-top:100px;padding-bottom:4vh}
   .screen{margin-top:40px}
   .screen video{border-radius:10px}
-  .saved{padding:7px 12px}
+  .saved{padding:7px 12px;transform:translateY(-8px)}
   .saved b{font-size:14px}
   .saved span{display:none}
   .tl{margin-top:60px}
