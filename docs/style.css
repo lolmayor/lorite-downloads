@@ -125,6 +125,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:600}
 details p{color:var(--soft);padding-bottom:16px}
 .how{display:block;width:100%;height:auto;border-radius:10px;background:#000}
 footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:24px;padding-bottom:40px;color:var(--soft);font-size:14px}
+footer a{display:inline-block;padding:4px 0}
 .pause{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
 
 @media (max-width:860px){
