@@ -1,10 +1,11 @@
 (function () {
-  // The clips in the demo. To use real ones: put name.mp4 and name.jpg in media/ and change this list.
+  // The clips in the demo: name.mp4 and name.jpg in media/. REEL is the one at the top of the page.
+  var REEL = { file: 'reel' };
   var CLIPS = [
-    { file: 'hero', game: 'Red Canyon', when: '2026-12-29 21-40-00', secs: 60 },
-    { file: 'city', game: 'Night Drive', when: '2026-12-29 16-05-10', secs: 60 },
-    { file: 'space', game: 'Space Race', when: '2026-12-29 17-12-44', secs: 42 },
-    { file: 'castle', game: 'Frost Keep', when: '2026-12-29 20-15-31', secs: 60 }
+    { file: 'val1', game: 'Valorant', when: '2026-12-29 21-40-00', secs: 8 },
+    { file: 'csgo', game: 'CS:GO', when: '2026-12-29 17-12-44', secs: 4 },
+    { file: 'fort', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5 },
+    { file: 'val2', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4 }
   ];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   var still = calm; // true: nothing starts playing by itself
@@ -38,11 +39,11 @@
   var game = $('.game'), video = $('.game video'), ago = $('.ago'), toast = $('.toast');
   var strip = $('.strip'), cursor = $('.cursor'), f8 = $('.f8');
   var seen = true, back = 0, hide;
-  video.poster = pic(clips[0]);
+  video.poster = pic(REEL);
 
   function run() {
     if (still || !seen || document.hidden || back) return video.pause();
-    if (!video.getAttribute('src')) video.src = src(clips[0]);
+    if (!video.getAttribute('src')) video.src = src(REEL);
     play(video);
   }
   function load(v, file) { v.preload = 'auto'; if (v.getAttribute('src') !== file) v.src = file; }
@@ -53,7 +54,7 @@
     strip.setAttribute('aria-valuenow', back);
     strip.setAttribute('aria-valuetext', back ? back + ' seconds ago' : 'now');
     if (!back) return run();
-    load(video, src(CLIPS[0]));
+    load(video, src(REEL));
     video.pause();
     if (video.duration) video.currentTime = (1 - back / 60) * (video.duration - 0.05);
   }
@@ -73,7 +74,7 @@
     if (Date.now() - last < 700) return; last = Date.now(); // one press, one clip
     var d = new Date();
     function two(n) { return ('0' + n).slice(-2); }
-    var c = { file: 'hero', game: 'Red Canyon', secs: seconds, where: 'clips',
+    var c = { file: CLIPS[0].file, game: CLIPS[0].game, secs: seconds, where: 'clips',
       when: d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + two(d.getHours()) + '-' + two(d.getMinutes()) + '-' + two(d.getSeconds()) };
     clips.unshift(c);
     var editing = !edit.hidden;
@@ -96,7 +97,7 @@
   var winSeen = false;
 
   pick.appendChild(make('option', '', 'All games')).value = '';
-  clips.forEach(function (c) { pick.appendChild(make('option', '', c.game)); });
+  clips.forEach(function (c, i) { if (!clips.slice(0, i).some(function (d) { return d.game === c.game; })) pick.appendChild(make('option', '', c.game)); });
 
   function shown() {
     var q = query.value.trim().toLowerCase();
