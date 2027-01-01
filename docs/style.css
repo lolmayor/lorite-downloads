@@ -35,7 +35,11 @@ nav a:not(.btn):hover{color:var(--ink)}
 .game video{display:block;width:100%;height:100%;object-fit:cover}
 .ago{position:absolute;left:12px;bottom:12px;background:#101013d9;border-radius:6px;padding:4px 10px;font-size:14px;font-variant-numeric:tabular-nums}
 .ago:empty{display:none}
-.toast{position:absolute;right:12px;top:12px;background:#101013ee;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 16px;font-weight:600;font-size:15px;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast{position:absolute;right:14px;top:14px;display:grid;align-content:center;min-width:190px;min-height:52px;margin:0;padding:7px 34px 7px 52px;line-height:1.25;border-radius:9px;background:linear-gradient(90deg,var(--accent) 0 8px,#3c27a8 8px,#0e0e13 72%);box-shadow:0 0 0 3px #5b39ff40,0 0 18px 4px #5b39ff4d;opacity:0;transform:translateX(24px);transition:opacity .22s,transform .22s;pointer-events:none}
+.toast::before{content:"";position:absolute;left:17px;top:50%;width:24px;height:26px;margin-top:-13px;background:url(media/mark-white.svg) center/contain no-repeat}
+.toast::after{content:"";position:absolute;right:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#3ecf7a}
+.toast b{font-weight:600;font-size:15px}
+.toast span{font-size:12px;color:var(--soft)}
 .toast.on{opacity:1;transform:none}
 .minute{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 16px}
 .strip{position:relative;height:72px;background:url(media/strip.jpg) left/auto 100% repeat-x;border-radius:8px;cursor:crosshair;touch-action:pan-y}
@@ -154,3 +158,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:2
 @media (max-width:760px){.nums{grid-template-columns:1fr}}
 .nums blockquote{margin:12px 0 0;padding-left:12px;border-left:3px solid var(--accent);font-size:1.1rem}
 .nums cite{display:block;font-style:normal;color:var(--soft);font-size:13px}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:28px}
+.next h3{font-size:1rem}
+.next ul{list-style:none;margin-top:8px;color:var(--soft)}
+.next li{padding:9px 0;border-bottom:1px solid var(--line)}
+.later{margin-top:28px;color:var(--soft);font-size:14px;max-width:40rem}
+@media (max-width:760px){.next{grid-template-columns:1fr}}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
+.links a,#credits .sub a{display:inline-block;padding:8px 0}

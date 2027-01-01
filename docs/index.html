@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://lorite.web.app/">
 <meta property="og:image" content="https://lorite.web.app/media/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=12">
-<script src="app.js?v=12" defer></script>
-<script src="page.js?v=12" defer></script>
+<link rel="stylesheet" href="style.css?v=14">
+<script src="app.js?v=14" defer></script>
+<script src="page.js?v=14" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -37,7 +37,7 @@
   <figure class="game">
     <video muted loop playsinline preload="none" aria-label="Gameplay from Valorant, CS:GO and Fortnite"></video>
     <figcaption class="ago" aria-live="off"></figcaption>
-    <p class="toast" role="status"></p>
+    <p class="toast" role="status"><b></b><span></span></p>
   </figure>
   <div class="minute">
     <div class="strip" role="slider" tabindex="0" aria-label="Look back through the last minute" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
@@ -170,10 +170,56 @@
     <p class="sub">The two-minute walkthrough was made with an earlier version. Subtitles are not in the download.</p>
   </div>
 </section>
+<section id="next">
+  <h2>Coming next</h2>
+  <p class="sub">What we're working on for the next update. Details can still change.</p>
+  <div class="next">
+    <div>
+      <h3>Looks</h3>
+      <ul>
+        <li>A new layout for your clips, and more layouts to pick from</li>
+        <li>A new logo</li>
+        <li>Three new looks for Settings, one with your own keyboard drawn in it</li>
+        <li>Your colour on the background and side icons too</li>
+        <li>You choose the space between clips</li>
+        <li>New menus, and a new look for dates</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Your clips</h3>
+      <ul>
+        <li>Changes to the edit tab</li>
+        <li>“Save” after cutting changes the clip itself</li>
+        <li>A small mark shows which app recorded a clip</li>
+        <li>“Scan again” for clips brought over from other recorders</li>
+        <li>Clips from Medal lose the end card and keep their titles and games</li>
+        <li>“Pictures” is now called “Screenshots”</li>
+      </ul>
+    </div>
+    <div>
+      <h3>While you play and after</h3>
+      <ul>
+        <li>New sound buttons</li>
+        <li>A key that mutes your mic</li>
+        <li>Uploads slow down while a game is open</li>
+        <li>Your Discord status can show the game and clip count</li>
+        <li>Middle-click to scroll</li>
+        <li>Drag the games list and editor tools wider</li>
+        <li>A graph for the FPS test</li>
+      </ul>
+    </div>
+  </div>
+  <p class="later">Later: a QR code to watch clips on your phone at home, a phone page for your private YouTube clips, a beige theme, and recording that restarts by itself after a crash.</p>
+</section>
+<section id="credits">
+  <h2>Who makes it</h2>
+  <p class="sub">Lorite is made by <a href="https://github.com/lolmayor">Nahian</a> and <a href="https://github.com/na7mur">Nazmur</a>.</p>
+  <p class="links"><a href="https://github.com/lolmayor/lorite-downloads">Lorite on GitHub</a> <a href="https://nazmur.pages.dev">Nazmur's site</a></p>
+</section>
 </main>
 
 <footer class="wrap">
-  <p>The clips on this page are real gameplay, with player names blurred.</p>
+  <p>The clips on this page are real gameplay, with player names removed.</p>
   <p><a href="help.html">Help and licenses</a></p>
   <button class="pause" type="button" hidden>Pause motion</button>
 </footer>

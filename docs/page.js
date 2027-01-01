@@ -80,11 +80,21 @@
     var editing = !edit.hidden;
     if (!editing) { chosen = c; tab = 'clips'; query.value = ''; pick.value = ''; order.value = 'new'; show(); }
     chime();
-    toast.textContent = 'Clip saved'; toast.classList.add('on'); f8.classList.add('down');
+    pop(c.game, true); f8.classList.add('down');
     status.textContent = 'Saved ' + name(c) + (editing ? '. Your edit is still open.' : '. It is first in the list.');
     setTimeout(function () { f8.classList.remove('down'); }, 180);
-    clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove('on'); }, 2400);
   }
+  function pop(where, said) { // the app's "Clip saved" pop-up; only a save of your own is read out
+    toast.setAttribute('aria-live', said ? 'polite' : 'off');
+    $('b', toast).textContent = 'Clip saved'; $('span', toast).textContent = where;
+    toast.classList.add('on'); clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove('on'); }, 2400);
+  }
+  var BEST = 5, before = 0; // seconds into the reel where the round is won
+  video.addEventListener('timeupdate', function () {
+    var t = video.currentTime;
+    if (!back && !video.paused && before < BEST && t >= BEST) pop('Valorant', false);
+    before = t;
+  });
   function once(e) { if (e.repeat && e.key === 'Enter') e.preventDefault(); }
   f8.addEventListener('keydown', once); $('.save').addEventListener('keydown', once);
   f8.addEventListener('click', save);
