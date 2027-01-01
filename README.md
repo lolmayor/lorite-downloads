@@ -21,4 +21,6 @@ Tell the person who gave you the app.
 **[Help](HELP.md):** antivirus warnings, what your PC needs, updates, reports and licenses.
 The app comes with FFmpeg (GPL); its license and source are attached to every release.
 
+Lorite is made by [Nahian](https://github.com/lolmayor) and [Nazmur](https://github.com/na7mur).
+
 [Share link setup](backblaze-setup.md) · [About Lorite](https://nazmur.pages.dev/lorite/)
