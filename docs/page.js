@@ -59,6 +59,7 @@
   }
   function load(v, file, then) {
     v.setAttribute('data-file', file);
+    v.preload = 'auto';
     whole(file, function (url) {
       if (v.getAttribute('data-file') !== file) return; // another clip was picked meanwhile
       if (v.getAttribute('src') !== url) v.src = url;
@@ -221,7 +222,7 @@
     var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
     from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
     frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
-    ev.poster = pic(chosen); ev.removeAttribute('src'); load(ev, src(chosen), function () { if (!still && !edit.hidden) play(ev); });
+    ev.poster = pic(chosen); ev.removeAttribute('src'); ev.load(); load(ev, src(chosen), function () { if (!still && !edit.hidden && winSeen && !document.hidden) play(ev); });
     labels(); status.textContent = 'Editing ' + name(chosen); text.focus({ preventScroll: true });
   }
   ev.addEventListener('loadedmetadata', function () { seek(part().a); });
