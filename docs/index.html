@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://lorite.web.app/">
 <meta property="og:image" content="https://lorite.web.app/media/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
-<script src="page.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
+<script src="page.js?v=5" defer></script>
 </head>
 <body>
 <header>
@@ -30,7 +30,7 @@
   <p class="lead">Lorite keeps the last minute of your game. One key saves it. Free for Windows 11, no account, no watermark.</p>
   <a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a>
   <div class="deep">
-    <figure class="screen">
+    <figure class="screen" title="Click to save a clip">
       <video muted loop playsinline preload="none" poster="media/hero.jpg" data-src="media/hero.mp4" aria-label="A made-up racing game"></video>
       <p class="saved" role="status"><b>Clip saved</b><span>Red Canyon, last 60 seconds</span></p>
     </figure>
@@ -40,23 +40,32 @@
 <section class="minute">
   <h2>It already happened.<br><em>You still have it.</em></h2>
   <p class="lead">No record button to remember. When something happens, the minute before is there to save.</p>
-  <div class="tl" role="img" aria-label="A timeline. Pressing F8 lights up the last 60 seconds and saves them as a clip.">
+  <div class="tl">
     <div class="ruler"><span>60 s ago</span><span>45</span><span>30</span><span>15</span><span></span></div>
     <div class="track">
       <div class="frames dim"></div>
       <div class="frames lit"></div>
       <div class="head"><b>F8</b></div>
+      <button class="hit" type="button" aria-expanded="false" aria-label="Play the saved clip"><span class="badge">Play the clip</span></button>
     </div>
     <p class="file">Red Canyon.mp4 is on your PC</p>
+    <div class="player" hidden><video muted loop controls playsinline preload="none" data-src="media/hero.mp4" aria-label="The saved clip, a made-up racing game"></video></div>
   </div>
 </section>
 
 <section class="library">
   <div class="words">
     <h2>All your clips.<br>Sorted by game.</h2>
-    <p class="lead">They stay in a folder on your own PC. This is the real app, filled with made-up games.</p>
+    <p class="lead">They stay in a folder on your own PC. This is the real app, filled with made-up games. Click a clip to play it.</p>
   </div>
-  <div class="deep"><img class="win" src="media/app-096.webp" width="1360" height="712" loading="lazy" alt="The Lorite clips window with clips listed and a filter by game"></div>
+  <div class="deep"><div class="win">
+    <img src="media/app-096.webp" width="1360" height="712" loading="lazy" alt="The Lorite clips window with clips listed and a filter by game">
+    <button class="clip c1" type="button" aria-pressed="false" data-src="media/hero.mp4" aria-label="Play the Red Canyon clip"><span class="badge"></span></button>
+    <button class="clip c2" type="button" aria-pressed="false" data-src="media/city.mp4" aria-label="Play the Night Drive clip"><span class="badge"></span></button>
+    <button class="clip c3" type="button" aria-pressed="false" data-src="media/space.mp4" aria-label="Play the Space Race clip"><span class="badge"></span></button>
+    <button class="clip c4" type="button" aria-pressed="false" data-src="media/castle.mp4" aria-label="Play the Frost Keep clip"><span class="badge"></span></button>
+    <button class="clip c5" type="button" aria-pressed="false" data-src="media/hero.mp4" aria-label="Play the Red Canyon preview"><span class="badge"></span></button>
+  </div></div>
 </section>
 
 <section class="edit">
@@ -64,6 +73,7 @@
     <div class="words">
       <h2>Make it yours.</h2>
       <p class="lead">Trim it, zoom in, slow it down, turn it upright, put words on it. Then copy it for Discord or share it to YouTube.</p>
+      <div class="try" role="group" aria-label="Try the edits"><button type="button" data-try="words">Change the words</button><button type="button" data-try="zoom">Zoom: 2x</button><button type="button" data-try="sound" aria-pressed="false">Mute sound</button></div>
     </div>
     <div class="deep">
       <div class="layers">

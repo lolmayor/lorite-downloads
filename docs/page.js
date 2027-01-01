@@ -14,13 +14,75 @@
     svg.appendChild(r);
   }
 
+  // the chime is made here, and only a click or the F8 key plays it
+  var ac;
+  function chime() {
+    var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = ac || new A(); if (ac.state === 'suspended') ac.resume();
+    [880, 1318.5].forEach(function (f, i) {
+      var o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + i * 0.11;
+      o.frequency.value = f; g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.18, at + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.7);
+      o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.75);
+    });
+  }
+  function pressed() { clearTimeout(auto); chime(); save(); }
+
   function save() {
     key.classList.add('down'); saved.classList.add('on');
     setTimeout(function () { key.classList.remove('down'); }, 220);
     clearTimeout(hide); hide = setTimeout(function () { saved.classList.remove('on'); }, 2400);
   }
-  key.addEventListener('click', function () { clearTimeout(auto); save(); });
-  addEventListener('keydown', function (e) { if (e.key === 'F8' && seen && !e.repeat) { e.preventDefault(); clearTimeout(auto); save(); } });
+  key.addEventListener('click', pressed);
+  addEventListener('keydown', function (e) { if (e.key === 'F8' && seen && !e.repeat) { e.preventDefault(); pressed(); } });
+
+  screen.addEventListener('click', pressed);
+
+  // click a clip in the app window and it plays; click again and it stops
+  var clips = [].slice.call(document.querySelectorAll('.clip'));
+  function stop(c) {
+    var v = c.querySelector('video'); if (v) v.remove();
+    c.setAttribute('aria-pressed', 'false');
+  }
+  clips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (c.querySelector('video')) return stop(c);
+      clips.forEach(stop); // one at a time
+      var v = document.createElement('video');
+      v.muted = v.loop = v.autoplay = true; v.setAttribute('playsinline', ''); v.src = c.getAttribute('data-src');
+      c.appendChild(v); c.setAttribute('aria-pressed', 'true');
+      var p = v.play(); if (p) p.catch(function () {});
+    });
+  });
+
+  // click the last minute and the clip opens under it
+  var hit = document.querySelector('.hit'), player = document.querySelector('.player'), mine = player.querySelector('video');
+  hit.addEventListener('click', function () {
+    var show = player.hidden;
+    player.hidden = !show; hit.setAttribute('aria-expanded', String(show));
+    if (!show) return mine.pause();
+    if (!mine.getAttribute('src')) mine.src = mine.getAttribute('data-src');
+    var p = mine.play(); if (p) p.catch(function () {});
+    player.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  });
+
+  // try the edits on the layers
+  var words = document.querySelector('.l-words p'), zoom = document.querySelector('.l-zoom'), sound = document.querySelector('.l-sound');
+  var said = ['NO WAY', 'CLUTCH', 'SO CLOSE', 'GG'], w = 0, z = 2;
+  document.querySelector('.try').addEventListener('click', function (e) {
+    var b = e.target, what = b.getAttribute('data-try');
+    if (what === 'words') { w = (w + 1) % said.length; words.textContent = said[w]; }
+    if (what === 'zoom') { z = z === 4 ? 1 : z * 2; zoom.setAttribute('data-zoom', z); b.textContent = 'Zoom: ' + z + 'x'; }
+    if (what === 'sound') {
+      var m = sound.classList.toggle('muted');
+      b.setAttribute('aria-pressed', String(m)); b.textContent = m ? 'Sound off' : 'Mute sound';
+    }
+  });
+
+  if (window.IntersectionObserver) { // nothing keeps playing off screen
+    new IntersectionObserver(function (e) { if (!e[0].isIntersecting) clips.forEach(stop); }).observe(document.querySelector('.library'));
+    new IntersectionObserver(function (e) { if (!e[0].isIntersecting) mine.pause(); }).observe(document.querySelector('.minute'));
+  }
 
   if (calm) return; // everything stays flat and still
 
