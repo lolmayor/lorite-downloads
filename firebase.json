@@ -2,7 +2,7 @@
   "hosting": {
     "site": "lorite",
     "public": "docs",
-    "ignore": ["**/.*", "video.mp4", "cover*.jpg", "media/hero.mp4", "media/banner.png", "media/button-*.png", "media/clip.webp", "media/share.webp", "media/poster.webp", "media/logo.svg"],
+    "ignore": ["**/.*", "video.mp4", "cover*.jpg", "media/banner.png", "media/button-*.png", "media/clip.webp", "media/share.webp", "media/poster.webp", "media/logo.svg"],
     "headers": [
       {
         "source": "**",
