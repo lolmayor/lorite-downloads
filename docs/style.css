@@ -166,3 +166,5 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:2
 @media (max-width:760px){.next{grid-template-columns:1fr}}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
 .links a,#credits .sub a{display:inline-block;padding:8px 0}
+.how-load{margin:6px 0 0;color:var(--soft);font-size:14px}
+.how-load:empty{margin:0}
