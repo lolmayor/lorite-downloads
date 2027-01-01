@@ -45,6 +45,7 @@
     if (!video.getAttribute('src')) video.src = src(clips[0]);
     play(video);
   }
+  function load(v, file) { v.preload = 'auto'; if (v.getAttribute('src') !== file) v.src = file; }
   function look(s) { // s = seconds before now
     back = Math.min(60, Math.max(0, Math.round(s)));
     cursor.style.left = (100 - back / 60 * 100) + '%';
@@ -52,14 +53,16 @@
     strip.setAttribute('aria-valuenow', back);
     strip.setAttribute('aria-valuetext', back ? back + ' seconds ago' : 'now');
     if (!back) return run();
-    if (!video.getAttribute('src')) video.src = src(clips[0]);
+    load(video, src(CLIPS[0]));
     video.pause();
     if (video.duration) video.currentTime = (1 - back / 60) * (video.duration - 0.05);
   }
+  video.addEventListener('loadedmetadata', function () { if (back) look(back); });
   function at(e) { var r = strip.getBoundingClientRect(); look((1 - (e.clientX - r.left) / r.width) * 60); }
   strip.addEventListener('pointermove', at);
   strip.addEventListener('pointerdown', at);
   strip.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && document.activeElement !== strip) look(0); });
+  strip.addEventListener('pointercancel', function () { look(0); });
   strip.addEventListener('blur', function () { look(0); });
   strip.addEventListener('keydown', function (e) {
     var to = { ArrowLeft: back + 5, ArrowDown: back + 5, ArrowRight: back - 5, ArrowUp: back - 5, Home: 60, End: 0 }[e.key];
@@ -72,14 +75,17 @@
     function two(n) { return ('0' + n).slice(-2); }
     var c = { file: 'hero', game: 'Red Canyon', secs: seconds, where: 'clips',
       when: d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + two(d.getHours()) + '-' + two(d.getMinutes()) + '-' + two(d.getSeconds()) };
-    clips.unshift(c); chosen = c; tab = 'clips';
-    query.value = ''; pick.value = ''; order.value = 'new';
-    show(); chime();
+    clips.unshift(c);
+    var editing = !edit.hidden;
+    if (!editing) { chosen = c; tab = 'clips'; query.value = ''; pick.value = ''; order.value = 'new'; show(); }
+    chime();
     toast.textContent = 'Clip saved'; toast.classList.add('on'); f8.classList.add('down');
-    status.textContent = 'Saved ' + name(c) + '. It is first in the list.';
+    status.textContent = 'Saved ' + name(c) + (editing ? '. Your edit is still open.' : '. It is first in the list.');
     setTimeout(function () { f8.classList.remove('down'); }, 180);
     clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove('on'); }, 2400);
   }
+  function once(e) { if (e.repeat && e.key === 'Enter') e.preventDefault(); }
+  f8.addEventListener('keydown', once); $('.save').addEventListener('keydown', once);
   f8.addEventListener('click', save);
   game.addEventListener('click', save);
 
@@ -146,6 +152,7 @@
     preview();
   }
 
+  function home() { var t = $('.tile[aria-current=true]') || $('.tabs [aria-pressed=true]'); t.focus({ preventScroll: true }); }
   $('.tabs').addEventListener('click', function (e) {
     var t = e.target.getAttribute('data-tab'); if (!t) return;
     tab = t; status.textContent = ''; show();
@@ -159,14 +166,14 @@
     if (a === 'share') status.textContent = 'In the app, Share makes a link or opens YouTube. This demo uploads nothing.';
     if (a === 'discord') status.textContent = 'In the app, this copies a version under 20 MB that you can paste into Discord.';
     if (a === 'delete') { chosen.where = 'trash'; status.textContent = 'Moved to the Trash. Open Trash to put it back.'; show(); }
-    if (a === 'restore') { chosen.where = chosen.edited ? 'edited' : 'clips'; status.textContent = 'Put back.'; show(); }
+    if (a === 'restore') { chosen.where = chosen.edited ? 'edited' : 'clips'; status.textContent = 'Put back.'; show(); home(); }
   });
 
   /* editing */
   var ev = $('video', edit), frame = $('.frame'), words = $('.words'), text = $('.text');
   var from = $('.in'), to = $('.out'), zoom = 1;
   function part() { return { a: from.value / 100, b: to.value / 100 }; }
-  function labels() { $('.from').textContent = time(part().a * chosen.secs); $('.to').textContent = time(part().b * chosen.secs); }
+  function labels() { var all = chosen.full || chosen.secs; $('.from').textContent = time(part().a * all); $('.to').textContent = time(part().b * all); }
   function seek(f) { if (ev.duration) ev.currentTime = f * (ev.duration - 0.05); }
   function zoomTo(z) {
     zoom = z; ev.style.transform = 'scale(' + z + ')';
@@ -175,11 +182,13 @@
   function toggle(b, on) { b.setAttribute('aria-pressed', String(on)); }
   function open() {
     list.hidden = true; edit.hidden = false; preview();
-    from.value = 0; to.value = 100; text.value = words.textContent = ''; zoomTo(1);
-    frame.classList.remove('tall'); toggle($('.tall'), false); toggle($('.mute'), false);
-    ev.poster = pic(chosen); ev.src = src(chosen); if (!still) play(ev);
+    var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
+    from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
+    frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
+    ev.poster = pic(chosen); ev.removeAttribute('src'); load(ev, src(chosen)); if (!still) play(ev);
     labels(); status.textContent = 'Editing ' + name(chosen); text.focus({ preventScroll: true });
   }
+  ev.addEventListener('loadedmetadata', function () { seek(part().a); });
   from.addEventListener('input', function () { if (+from.value > to.value - 5) from.value = to.value - 5; labels(); seek(part().a); });
   to.addEventListener('input', function () { if (+to.value < +from.value + 5) to.value = +from.value + 5; labels(); seek(part().b); });
   ev.addEventListener('timeupdate', function () { // play only the part that is kept
@@ -191,12 +200,13 @@
   $('.zooms').addEventListener('click', function (e) { var z = e.target.getAttribute('data-z'); if (z) zoomTo(+z); });
   $('.tall').addEventListener('click', function () { toggle(this, frame.classList.toggle('tall')); });
   $('.mute').addEventListener('click', function () { toggle(this, this.getAttribute('aria-pressed') !== 'true'); status.textContent = this.getAttribute('aria-pressed') === 'true' ? 'The copy will have no sound.' : 'The copy keeps its sound.'; });
-  $('.back').addEventListener('click', function () { status.textContent = ''; show(); });
+  $('.back').addEventListener('click', function () { status.textContent = ''; show(); home(); });
   $('.keep').addEventListener('click', function () {
     var p = part();
-    var c = { file: chosen.file, game: chosen.game, when: chosen.when + ' (edited)', secs: Math.max(1, (p.b - p.a) * chosen.secs), where: 'edited', edited: true };
+    var c = { file: chosen.file, game: chosen.game, when: chosen.when + ' (edited)', secs: Math.max(1, (p.b - p.a) * (chosen.full || chosen.secs)), full: chosen.full || chosen.secs, where: 'edited', edited: true,
+      kept: { a: +from.value, b: +to.value, words: text.value, zoom: zoom, tall: frame.classList.contains('tall'), mute: $('.mute').getAttribute('aria-pressed') === 'true' } };
     clips.unshift(c); chosen = c; tab = 'edited'; query.value = ''; pick.value = '';
-    show(); status.textContent = 'Saved as a new copy. The first clip is unchanged.';
+    show(); home(); status.textContent = 'Saved as a new copy. The first clip is unchanged.';
   });
 
   /* settings */
@@ -241,7 +251,7 @@
   if (!calm) pause.hidden = false;
   pause.addEventListener('click', function () {
     still = !still; pause.textContent = still ? 'Play motion' : 'Pause motion';
-    run(); preview(); if (still) ev.pause(); else if (!edit.hidden) play(ev);
+    run(); preview(); if (still) ev.pause(); else if (!edit.hidden && winSeen) play(ev);
   });
 
   show(); run();

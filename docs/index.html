@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://lorite.web.app/">
 <meta property="og:image" content="https://lorite.web.app/media/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="app.js?v=7" defer></script>
-<script src="page.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="app.js?v=8" defer></script>
+<script src="page.js?v=8" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -31,7 +31,7 @@
 <section class="hero">
   <div class="intro">
     <h1>Save the last minute of your game after it happens</h1>
-    <p>Lorite keeps the last 60 seconds while you play. Press F8 and they're a clip on your PC. Free for Windows 11, no account, no watermark.</p>
+    <p>Lorite keeps the last 60 seconds while you play. Press <span class="keyname">F8</span> and they're a clip on your PC. Free for Windows 11, no account, no watermark.</p>
     <p class="go"><a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a> <a class="btn ghost" href="#try">Try it in your browser</a></p>
   </div>
   <figure class="game">
@@ -66,9 +66,9 @@
 
     <div class="v-list">
       <div class="tools">
-        <label><span class="sr">Game</span><select class="gamepick"></select></label>
+        <label><span class="sr">Game</span><select class="gamepick" autocomplete="off"></select></label>
         <label class="search"><span class="sr">Search clips</span><input type="search" placeholder="Search clips" autocomplete="off"></label>
-        <label><span class="sr">Order</span><select class="order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">By name</option></select></label>
+        <label><span class="sr">Order</span><select class="order" autocomplete="off"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">By name</option></select></label>
       </div>
       <div class="split">
         <div class="wall"></div>
@@ -104,9 +104,9 @@
     </div>
 
     <div class="v-set" hidden>
-      <label class="field">Clip length<select class="len"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label>
-      <label class="field">Save key<select class="savekey"><option>F8</option><option>F9</option><option>F10</option></select></label>
-      <label class="check"><input type="checkbox" class="chimes" checked> Play a sound when a clip is saved</label>
+      <label class="field">Clip length<select class="len" autocomplete="off"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label>
+      <label class="field">Save key<select class="savekey" autocomplete="off"><option>F8</option><option>F9</option><option>F10</option></select></label>
+      <label class="check"><input type="checkbox" class="chimes" autocomplete="off" checked> Play a sound when a clip is saved</label>
       <p class="sub">The key and length you pick here work on this whole page.</p>
     </div>
     <p class="status" role="status"></p>
@@ -117,8 +117,8 @@
   <div>
     <h2>How big is a clip?</h2>
     <p class="sub">Length and quality decide it. The app starts at 1 minute and 15 Mbit.</p>
-    <label class="field">Length <b class="o-len"></b><input class="s-len" type="range" min="0" max="5" value="2"></label>
-    <label class="field">Quality <b class="o-q"></b><input class="s-q" type="range" min="0" max="9" value="4"></label>
+    <label class="field">Length <b class="o-len"></b><input class="s-len" autocomplete="off" type="range" min="0" max="5" value="2"></label>
+    <label class="field">Quality <b class="o-q"></b><input class="s-q" autocomplete="off" type="range" min="0" max="9" value="4"></label>
   </div>
   <div class="result">
     <p><output class="mb">about 114 MB</output></p>
