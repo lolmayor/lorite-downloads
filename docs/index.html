@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lorite: keep the last minute of your game</title>
-<meta name="description" content="Lorite, a free game clip recorder and editor for Windows. Press F8 to keep the last minute.">
+<meta name="description" content="Lorite, a free game clip recorder and editor for Windows 11. Press F8 to keep the last minute.">
+<meta name="theme-color" content="#0d0d10">
 <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
 <link rel="canonical" href="https://lorite.web.app/">
 <link rel="apple-touch-icon" href="media/touch.png">
@@ -13,44 +14,84 @@
 <meta property="og:url" content="https://lorite.web.app/">
 <meta property="og:image" content="https://lorite.web.app/media/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
-<script src="page.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="app.js?v=4" defer></script>
+<script src="page.js?v=4" defer></script>
 </head>
 <body>
-<div class="front">
-<header><img src="media/logo-black.svg" alt="Lorite"><div class="tools"><button class="pause" type="button" hidden>Pause motion</button><a class="dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download</a></div></header>
-<main class="hero">
-<h1>It already happened.</h1>
-<div class="mid">
-<button type="button" class="cap" aria-label="Press F8 to save a clip">
-<span class="face">
-<span class="screen"><video muted loop playsinline preload="none" poster="media/canyon.jpg" aria-hidden="true"></video><span class="toast">In your clips</span></span>
-<span class="label">F8</span><span class="hint">Press me</span>
-</span>
-</button>
-<ul class="shelf" aria-label="Saved clips"><li><img src="media/space.jpg" alt=""></li><li><img src="media/city.jpg" alt=""></li><li><img src="media/canyon.jpg" alt=""></li></ul>
-</div>
-<div class="say"><p>Press F8 and Lorite saves the last minute of your game. Free for Windows.</p><a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a></div>
-</main>
-<div class="row" aria-hidden="true"><i>F1</i><i>F2</i><i>F3</i><i>F4</i><i>F5</i><i>F6</i><i>F7</i><i class="on">F8</i><i>F9</i><i>F10</i><i>F11</i><i>F12</i></div>
-</div>
+<header>
+  <img src="media/logo-white.svg" alt="Lorite">
+  <div><button class="pause" type="button" hidden>Pause motion</button><a class="btn small dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download</a></div>
+</header>
 
-<section class="yours">
-<img src="media/app-096.webp" alt="The Lorite window with clips sorted by game" width="1360" height="712" loading="lazy">
-<div><h2>Then it's yours</h2><p>Sorted by game on your own PC. Trim it, add words, send it to Discord or YouTube. No account, no watermark.</p></div>
+<main>
+<section class="hero">
+  <h1>That was good.<br>Press <button type="button" class="key" aria-label="Press F8 to try it">F8</button></h1>
+  <p class="lead">Lorite keeps the last minute of your game. One key saves it. Free for Windows 11, no account, no watermark.</p>
+  <a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a>
+  <div class="deep">
+    <figure class="screen">
+      <video muted loop playsinline preload="none" poster="media/hero.jpg" data-src="media/hero.mp4" aria-label="A made-up racing game"></video>
+      <p class="saved" role="status"><b>Clip saved</b><span>Red Canyon, last 60 seconds</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="minute">
+  <h2>It already happened.<br><em>You still have it.</em></h2>
+  <p class="lead">No record button to remember. When something happens, the minute before is there to save.</p>
+  <div class="tl" role="img" aria-label="A timeline. Pressing F8 lights up the last 60 seconds and saves them as a clip.">
+    <div class="ruler"><span>60 s ago</span><span>45</span><span>30</span><span>15</span><span></span></div>
+    <div class="track">
+      <div class="frames dim"></div>
+      <div class="frames lit"></div>
+      <div class="head"><b>F8</b></div>
+    </div>
+    <p class="file">Red Canyon.mp4 is on your PC</p>
+  </div>
+</section>
+
+<section class="library">
+  <div class="words">
+    <h2>All your clips.<br>Sorted by game.</h2>
+    <p class="lead">They stay in a folder on your own PC. This is the real app, filled with made-up games.</p>
+  </div>
+  <div class="deep"><img class="win" src="media/app-096.webp" width="1360" height="712" loading="lazy" alt="The Lorite clips window with clips listed and a filter by game"></div>
+</section>
+
+<section class="edit">
+  <div class="pin">
+    <div class="words">
+      <h2>Make it yours.</h2>
+      <p class="lead">Trim it, zoom in, slow it down, turn it upright, put words on it. Then copy it for Discord or share it to YouTube.</p>
+    </div>
+    <div class="deep">
+      <div class="layers">
+        <div class="layer l-app"><span>Your clip</span><img src="media/editor.webp" width="1360" height="889" loading="lazy" alt="The Lorite editor with a clip on the timeline"></div>
+        <div class="layer l-sound" aria-hidden="true"><span>Sound</span><svg viewBox="0 0 600 180" preserveAspectRatio="none"></svg></div>
+        <div class="layer l-zoom" aria-hidden="true"><span>Zoom</span><i></i></div>
+        <div class="layer l-words" aria-hidden="true"><span>Words</span><p>NO WAY</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>See it in two minutes.</h2>
+  <video src="watch.mp4" poster="media/how.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="How-to video"></video>
+  <p class="fine">Made with an earlier version. Subtitles are not in the download.</p>
 </section>
 
 <section class="end">
-<video class="how" src="watch.mp4" poster="media/how.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="How-to video"></video>
-<div>
-<h2>Get it</h2>
-<ol><li>Download the setup file</li><li>Run it</li><li>Press F8 in a game</li></ol>
-<a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a>
-<details><summary>What PC do I need?</summary><p>Windows 11. Made on an AMD card, less tested on Nvidia, not yet recording with Intel graphics.</p></details>
-<details><summary>Windows warned me. Why?</summary><p>Lorite is new and not signed yet. <a href="help.html#warnings">See what to do</a></p></details>
-<p class="fine">The games shown are made up. <a href="help.html">Help and licenses</a></p>
-</div>
+  <h2>Keep the next one.</h2>
+  <ol><li>Download the setup file</li><li>Run it</li><li>Press F8 in a game</li></ol>
+  <a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download Lorite free</a>
+  <div class="faq">
+    <details><summary>What PC do I need?</summary><p>Windows 11. Made on an AMD card, less tested on Nvidia, not yet recording with Intel graphics.</p></details>
+    <details><summary>Windows warned me. Why?</summary><p>Lorite is new and not signed yet. <a href="help.html#warnings">See what to do</a></p></details>
+  </div>
+  <p class="fine">The games shown are made up. <a href="help.html">Help and licenses</a></p>
 </section>
+</main>
 </body>
 </html>
