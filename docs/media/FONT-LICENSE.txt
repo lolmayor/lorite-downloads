@@ -135,3 +135,6 @@ License: GPL-2+
 Figtree and Bricolage Grotesque (the fonts of the front page) are under the same SIL Open Font License 1.1 as above:
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+
+Barlow Condensed (media/bc.woff2): Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Licensed under the SIL Open Font License, Version 1.1, the same license text as above.
