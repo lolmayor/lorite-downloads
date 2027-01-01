@@ -39,14 +39,40 @@
   var game = $('.game'), video = $('.game video'), ago = $('.ago'), toast = $('.toast');
   var strip = $('.strip'), cursor = $('.cursor'), f8 = $('.f8');
   var seen = true, back = 0, hide;
+
+  /* The hosting sends whole files even when a part is asked for, and a browser can't skip in those.
+     So a video is fetched once and played from memory. */
+  var got = {};
+  function whole(file, done, part) {
+    got[file] = got[file] || fetch(file).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      var total = +r.headers.get('content-length'), n = 0, bits = [];
+      if (!part || !total || !r.body) return r.blob();
+      var from = r.body.getReader();
+      return from.read().then(function more(x) {
+        if (x.done) return new Blob(bits, { type: 'video/mp4' });
+        bits.push(x.value); n += x.value.length; part(Math.min(99, Math.round(n / total * 100)));
+        return from.read().then(more);
+      });
+    }).then(function (b) { return URL.createObjectURL(b); });
+    got[file].then(done, function () { delete got[file]; done(file); }); // if that fails, play it the plain way
+  }
+  function load(v, file, then) {
+    v.setAttribute('data-file', file);
+    v.preload = 'auto';
+    whole(file, function (url) {
+      if (v.getAttribute('data-file') !== file) return; // another clip was picked meanwhile
+      if (v.getAttribute('src') !== url) v.src = url;
+      if (then) then();
+    });
+  }
   video.poster = pic(REEL);
 
   function run() {
-    if (still || !seen || document.hidden || back) return video.pause();
-    if (!video.getAttribute('src')) video.src = src(REEL);
-    play(video);
+    function off() { return still || !seen || document.hidden || back; }
+    if (off()) return video.pause();
+    load(video, src(REEL), function () { if (!off()) play(video); });
   }
-  function load(v, file) { v.preload = 'auto'; if (v.getAttribute('src') !== file) v.src = file; }
   function look(s) { // s = seconds before now
     back = Math.min(60, Math.max(0, Math.round(s)));
     cursor.style.left = (100 - back / 60 * 100) + '%';
@@ -124,8 +150,8 @@
     $$('.tile video').forEach(function (v) { v.remove(); });
     var t = $('.tile[aria-current=true]');
     if (!t || still || !winSeen || list.hidden || document.hidden) return;
-    var v = make('video'); v.muted = v.loop = true; v.setAttribute('playsinline', ''); v.src = src(chosen);
-    t.appendChild(v); play(v);
+    var v = make('video'); v.muted = v.loop = true; v.setAttribute('playsinline', '');
+    t.appendChild(v); load(v, src(chosen), function () { if (v.isConnected) play(v); });
   }
   function show() {
     $$('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === tab)); });
@@ -196,7 +222,7 @@
     var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
     from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
     frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
-    ev.poster = pic(chosen); ev.removeAttribute('src'); load(ev, src(chosen)); if (!still) play(ev);
+    ev.poster = pic(chosen); ev.removeAttribute('src'); ev.load(); load(ev, src(chosen), function () { if (!still && !edit.hidden && winSeen && !document.hidden) play(ev); });
     labels(); status.textContent = 'Editing ' + name(chosen); text.focus({ preventScroll: true });
   }
   ev.addEventListener('loadedmetadata', function () { seek(part().a); });
@@ -246,6 +272,22 @@
   }
   sl.addEventListener('input', size); sq.addEventListener('input', size); size();
 
+  /* the how-to video is big, so it is only fetched when someone presses play */
+  var how = $('.how'), howSaid = $('.how-load'), howState = 0, howSeen = true;
+  var HOW = how.getAttribute('src');
+  how.addEventListener('play', function () {
+    if (howState === 2) return;
+    how.pause();
+    if (howState) return;
+    how.removeAttribute('src'); how.load(); // stop the plain download, or it is fetched twice
+    howState = 1; howSaid.textContent = 'Loading the video...';
+    whole(HOW, function (url) {
+      howState = 2; howSaid.textContent = '';
+      how.src = url;
+      if (howSeen && !document.hidden) play(how);
+    }, function (n) { howSaid.textContent = 'Loading the video, ' + n + '%'; });
+  });
+
   /* nothing keeps playing off screen */
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe($('.hero'));
@@ -253,7 +295,7 @@
       winSeen = e[0].isIntersecting; preview();
       if (!winSeen) ev.pause(); else if (!edit.hidden && !still) play(ev);
     }).observe(win);
-    new IntersectionObserver(function (e) { if (!e[0].isIntersecting) $('.how').pause(); }).observe($('.how'));
+    new IntersectionObserver(function (e) { howSeen = e[0].isIntersecting; if (!howSeen) how.pause(); }).observe(how);
   }
   document.addEventListener('visibilitychange', function () {
     run(); preview(); if (document.hidden) ev.pause(); else if (!edit.hidden && !still && winSeen) play(ev);
