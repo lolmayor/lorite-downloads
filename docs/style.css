@@ -56,7 +56,7 @@ section{position:relative;padding:15vh 4vw}
 @keyframes tap{0%,9%{transform:none}12%{transform:translateY(8px) scale(1.12)}18%,100%{transform:none}}
 
 /* 3. the app window, big and turned */
-.library{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:2vw;overflow:hidden;min-height:100vh;background:radial-gradient(60% 60% at 78% 50%,#3b22a844,transparent 70%)}
+.library{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:2vw;overflow:clip;min-height:100vh;background:radial-gradient(60% 60% at 78% 50%,#3b22a844,transparent 70%)}
 .library h2{font-size:clamp(2.6rem,4.3vw,5rem)}
 .library .deep{perspective-origin:0 50%}
 .win{position:relative;width:68vw;max-width:1500px;height:auto;border-radius:16px;box-shadow:0 0 0 1px #ffffff2e,-40px 60px 110px -20px #000;transform-origin:0 50%;
@@ -155,3 +155,4 @@ h1{line-height:1.1}
 .l-zoom[data-zoom="4"] i::after{content:"4x"}
 .l-sound svg{transition:transform .25s;transform-origin:50% 76.5%}
 .l-sound.muted svg{transform:scaleY(.04)}
+@media (max-width:800px){.c5{display:none}}

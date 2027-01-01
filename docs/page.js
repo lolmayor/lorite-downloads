@@ -16,7 +16,9 @@
 
   // the chime is made here, and only a click or the F8 key plays it
   var ac;
+  var last = 0;
   function chime() {
+    if (Date.now() - last < 150) return; last = Date.now();
     var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
     ac = ac || new A(); if (ac.state === 'suspended') ac.resume();
     [880, 1318.5].forEach(function (f, i) {
@@ -59,6 +61,7 @@
   var hit = document.querySelector('.hit'), player = document.querySelector('.player'), mine = player.querySelector('video');
   hit.addEventListener('click', function () {
     var show = player.hidden;
+    hit.querySelector('.badge').textContent = show ? 'Close the clip' : 'Play the clip';
     player.hidden = !show; hit.setAttribute('aria-expanded', String(show));
     if (!show) return mine.pause();
     if (!mine.getAttribute('src')) mine.src = mine.getAttribute('data-src');
@@ -80,6 +83,7 @@
   });
 
   if (window.IntersectionObserver) { // nothing keeps playing off screen
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (!calm) play(); }).observe(screen);
     new IntersectionObserver(function (e) { if (!e[0].isIntersecting) clips.forEach(stop); }).observe(document.querySelector('.library'));
     new IntersectionObserver(function (e) { if (!e[0].isIntersecting) mine.pause(); }).observe(document.querySelector('.minute'));
   }
@@ -92,13 +96,13 @@
     var p = video.play(); if (p) p.catch(function () {});
   }
   if (window.IntersectionObserver) {
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; play(); }).observe(screen);
     new IntersectionObserver(function (e) { tl.classList.toggle('run', e[0].isIntersecting); }, { threshold: .3 }).observe(tl);
   }
   document.addEventListener('visibilitychange', play);
   btn.hidden = false;
   btn.onclick = function () {
-    off = !off; btn.textContent = off ? 'Play motion' : 'Pause motion';
+    off = !off; if (off) clips.forEach(stop);
+    btn.textContent = off ? 'Play motion' : 'Pause motion';
     document.body.classList.toggle('off', off); clearTimeout(auto); play();
   };
   auto = setTimeout(save, 1800);
