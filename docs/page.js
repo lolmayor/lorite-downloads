@@ -1,59 +1,259 @@
 (function () {
+  // The clips in the demo: name.mp4 and name.jpg in media/. REEL is the one at the top of the page.
+  var REEL = { file: 'reel' };
+  var CLIPS = [
+    { file: 'val1', game: 'Valorant', when: '2026-12-29 21-40-00', secs: 8 },
+    { file: 'csgo', game: 'CS:GO', when: '2026-12-29 17-12-44', secs: 4 },
+    { file: 'fort', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5 },
+    { file: 'val2', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4 }
+  ];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
-  var video = document.querySelector('.screen video'), screen = document.querySelector('.screen');
-  var key = document.querySelector('.key'), saved = document.querySelector('.saved'), tl = document.querySelector('.tl');
-  var btn = document.querySelector('.pause'), off = false, seen = true, hide, auto;
+  var still = calm; // true: nothing starts playing by itself
+  function $(s, root) { return (root || document).querySelector(s); }
+  function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function src(c) { return 'media/' + c.file + '.mp4'; }
+  function pic(c) { return 'media/' + c.file + '.jpg'; }
+  function name(c) { return c.game + ' ' + c.when; }
+  function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function play(v) { var p = v.play(); if (p) p.catch(function () {}); }
 
-  // sound bars for the editor's sound layer (same shape every visit)
-  var svg = document.querySelector('.l-sound svg');
-  for (var i = 0; i < 100; i++) {
-    var h = 10 + Math.abs(Math.sin(i * 1.7) * Math.sin(i * 0.23)) * 160;
-    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    r.setAttribute('x', i * 6 + 1); r.setAttribute('width', 3);
-    r.setAttribute('y', 90 - h / 2); r.setAttribute('height', h);
-    svg.appendChild(r);
+  var key = 'F8', seconds = 60, sounds = true;
+  var clips = CLIPS.map(function (c) { return { file: c.file, game: c.game, when: c.when, secs: c.secs, where: 'clips' }; });
+  var tab = 'clips', chosen = clips[0];
+
+  /* the chime is made here, and only a click or the save key plays it */
+  var ac, last = 0;
+  function chime() {
+    var A = window.AudioContext || window.webkitAudioContext; if (!A || !sounds) return;
+    ac = ac || new A(); if (ac.state === 'suspended') ac.resume();
+    [880, 1318.5].forEach(function (f, i) {
+      var o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + i * 0.11;
+      o.frequency.value = f; g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.18, at + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.7);
+      o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.75);
+    });
   }
+
+  /* top of the page: the game, the last minute and the key */
+  var game = $('.game'), video = $('.game video'), ago = $('.ago'), toast = $('.toast');
+  var strip = $('.strip'), cursor = $('.cursor'), f8 = $('.f8');
+  var seen = true, back = 0, hide;
+  video.poster = pic(REEL);
+
+  function run() {
+    if (still || !seen || document.hidden || back) return video.pause();
+    if (!video.getAttribute('src')) video.src = src(REEL);
+    play(video);
+  }
+  function load(v, file) { v.preload = 'auto'; if (v.getAttribute('src') !== file) v.src = file; }
+  function look(s) { // s = seconds before now
+    back = Math.min(60, Math.max(0, Math.round(s)));
+    cursor.style.left = (100 - back / 60 * 100) + '%';
+    ago.textContent = back ? back + ' s ago' : '';
+    strip.setAttribute('aria-valuenow', back);
+    strip.setAttribute('aria-valuetext', back ? back + ' seconds ago' : 'now');
+    if (!back) return run();
+    load(video, src(REEL));
+    video.pause();
+    if (video.duration) video.currentTime = (1 - back / 60) * (video.duration - 0.05);
+  }
+  video.addEventListener('loadedmetadata', function () { if (back) look(back); });
+  function at(e) { var r = strip.getBoundingClientRect(); look((1 - (e.clientX - r.left) / r.width) * 60); }
+  strip.addEventListener('pointermove', at);
+  strip.addEventListener('pointerdown', at);
+  strip.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && document.activeElement !== strip) look(0); });
+  strip.addEventListener('pointercancel', function () { look(0); });
+  strip.addEventListener('blur', function () { look(0); });
+  strip.addEventListener('keydown', function (e) {
+    var to = { ArrowLeft: back + 5, ArrowDown: back + 5, ArrowRight: back - 5, ArrowUp: back - 5, Home: 60, End: 0 }[e.key];
+    if (to !== undefined) { e.preventDefault(); look(to); }
+  });
 
   function save() {
-    key.classList.add('down'); saved.classList.add('on');
-    setTimeout(function () { key.classList.remove('down'); }, 220);
-    clearTimeout(hide); hide = setTimeout(function () { saved.classList.remove('on'); }, 2400);
+    if (Date.now() - last < 700) return; last = Date.now(); // one press, one clip
+    var d = new Date();
+    function two(n) { return ('0' + n).slice(-2); }
+    var c = { file: CLIPS[0].file, game: CLIPS[0].game, secs: seconds, where: 'clips',
+      when: d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + two(d.getHours()) + '-' + two(d.getMinutes()) + '-' + two(d.getSeconds()) };
+    clips.unshift(c);
+    var editing = !edit.hidden;
+    if (!editing) { chosen = c; tab = 'clips'; query.value = ''; pick.value = ''; order.value = 'new'; show(); }
+    chime();
+    toast.textContent = 'Clip saved'; toast.classList.add('on'); f8.classList.add('down');
+    status.textContent = 'Saved ' + name(c) + (editing ? '. Your edit is still open.' : '. It is first in the list.');
+    setTimeout(function () { f8.classList.remove('down'); }, 180);
+    clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove('on'); }, 2400);
   }
-  key.addEventListener('click', function () { clearTimeout(auto); save(); });
-  addEventListener('keydown', function (e) { if (e.key === 'F8' && seen && !e.repeat) { e.preventDefault(); clearTimeout(auto); save(); } });
+  function once(e) { if (e.repeat && e.key === 'Enter') e.preventDefault(); }
+  f8.addEventListener('keydown', once); $('.save').addEventListener('keydown', once);
+  f8.addEventListener('click', save);
+  game.addEventListener('click', save);
 
-  if (calm) return; // everything stays flat and still
+  /* the copy of the clips window */
+  var win = $('.win'), wall = $('.wall'), side = $('.side'), status = $('.status');
+  var list = $('.v-list'), edit = $('.v-edit'), set = $('.v-set');
+  var pick = $('.gamepick'), query = $('.search input'), order = $('.order');
+  var winSeen = false;
 
-  function play() {
-    if (off || !seen || document.hidden) return video.pause();
-    if (!video.getAttribute('src')) video.src = video.getAttribute('data-src');
-    var p = video.play(); if (p) p.catch(function () {});
+  pick.appendChild(make('option', '', 'All games')).value = '';
+  clips.forEach(function (c, i) { if (!clips.slice(0, i).some(function (d) { return d.game === c.game; })) pick.appendChild(make('option', '', c.game)); });
+
+  function shown() {
+    var q = query.value.trim().toLowerCase();
+    var out = clips.filter(function (c) {
+      return c.where === tab && (!pick.value || c.game === pick.value) && (!q || name(c).toLowerCase().indexOf(q) >= 0);
+    });
+    out.sort(function (a, b) {
+      if (order.value === 'name') return name(a).localeCompare(name(b));
+      return (a.when < b.when ? 1 : a.when > b.when ? -1 : 0) * (order.value === 'old' ? -1 : 1);
+    });
+    return out;
   }
+  function preview() { // only the chosen tile moves
+    $$('.tile video').forEach(function (v) { v.remove(); });
+    var t = $('.tile[aria-current=true]');
+    if (!t || still || !winSeen || list.hidden || document.hidden) return;
+    var v = make('video'); v.muted = v.loop = true; v.setAttribute('playsinline', ''); v.src = src(chosen);
+    t.appendChild(v); play(v);
+  }
+  function show() {
+    $$('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === tab)); });
+    list.hidden = tab === 'settings'; set.hidden = tab !== 'settings'; edit.hidden = true;
+    $('video', edit).pause();
+    if (tab === 'settings') return;
+    var all = shown();
+    if (all.indexOf(chosen) < 0) chosen = all[0];
+    wall.textContent = '';
+    wall.appendChild(make('p', 'day', (tab === 'trash' ? 'In the Trash' : tab === 'edited' ? 'Your edits' : 'Your clips') + ', ' + all.length));
+    if (!all.length) {
+      var why = query.value || pick.value ? 'No clips match. Clear the search or pick All games.'
+        : tab === 'edited' ? 'Nothing here yet. Open a clip, press Edit clip, then Save as new copy.'
+        : tab === 'trash' ? 'The Trash is empty.' : 'No clips yet. Press ' + key + ' to save one.';
+      wall.appendChild(make('p', 'none', why));
+    }
+    all.forEach(function (c) {
+      var t = make('button', 'tile'); t.type = 'button'; t.setAttribute('aria-current', String(c === chosen));
+      t.setAttribute('aria-label', name(c) + ', ' + time(c.secs));
+      var i = make('img'); i.src = pic(c); i.alt = ''; i.loading = 'lazy'; t.appendChild(i);
+      var s = make('span'); s.appendChild(make('b', '', name(c))); s.appendChild(make('i', '', time(c.secs))); t.appendChild(s);
+      t.addEventListener('click', function () { chosen = c; status.textContent = ''; show(); var n = $('.tile[aria-current=true]'); if (n) n.focus({ preventScroll: true }); });
+      wall.appendChild(t);
+    });
+    side.hidden = !chosen;
+    if (chosen) {
+      $('img', side).src = pic(chosen);
+      $('h3', side).textContent = name(chosen);
+      $('.meta', side).textContent = chosen.game + ', ' + time(chosen.secs);
+      $$('.side [data-act]').forEach(function (b) {
+        var a = b.getAttribute('data-act');
+        b.hidden = tab === 'trash' ? a !== 'restore' : a === 'restore';
+      });
+    }
+    preview();
+  }
+
+  function home() { var t = $('.tile[aria-current=true]') || $('.tabs [aria-pressed=true]'); t.focus({ preventScroll: true }); }
+  $('.tabs').addEventListener('click', function (e) {
+    var t = e.target.getAttribute('data-tab'); if (!t) return;
+    tab = t; status.textContent = ''; show();
+  });
+  $('.save').addEventListener('click', save);
+  pick.addEventListener('change', show); order.addEventListener('change', show); query.addEventListener('input', show);
+
+  side.addEventListener('click', function (e) {
+    var a = e.target.getAttribute('data-act'); if (!a || !chosen) return;
+    if (a === 'edit') return open();
+    if (a === 'share') status.textContent = 'In the app, Share makes a link or opens YouTube. This demo uploads nothing.';
+    if (a === 'discord') status.textContent = 'In the app, this copies a version under 20 MB that you can paste into Discord.';
+    if (a === 'delete') { chosen.where = 'trash'; status.textContent = 'Moved to the Trash. Open Trash to put it back.'; show(); }
+    if (a === 'restore') { chosen.where = chosen.edited ? 'edited' : 'clips'; status.textContent = 'Put back.'; show(); home(); }
+  });
+
+  /* editing */
+  var ev = $('video', edit), frame = $('.frame'), words = $('.words'), text = $('.text');
+  var from = $('.in'), to = $('.out'), zoom = 1;
+  function part() { return { a: from.value / 100, b: to.value / 100 }; }
+  function labels() { var all = chosen.full || chosen.secs; $('.from').textContent = time(part().a * all); $('.to').textContent = time(part().b * all); }
+  function seek(f) { if (ev.duration) ev.currentTime = f * (ev.duration - 0.05); }
+  function zoomTo(z) {
+    zoom = z; ev.style.transform = 'scale(' + z + ')';
+    $$('.zooms button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-z') === z)); });
+  }
+  function toggle(b, on) { b.setAttribute('aria-pressed', String(on)); }
+  function open() {
+    list.hidden = true; edit.hidden = false; preview();
+    var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
+    from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
+    frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
+    ev.poster = pic(chosen); ev.removeAttribute('src'); load(ev, src(chosen)); if (!still) play(ev);
+    labels(); status.textContent = 'Editing ' + name(chosen); text.focus({ preventScroll: true });
+  }
+  ev.addEventListener('loadedmetadata', function () { seek(part().a); });
+  from.addEventListener('input', function () { if (+from.value > to.value - 5) from.value = to.value - 5; labels(); seek(part().a); });
+  to.addEventListener('input', function () { if (+to.value < +from.value + 5) to.value = +from.value + 5; labels(); seek(part().b); });
+  ev.addEventListener('timeupdate', function () { // play only the part that is kept
+    if (!ev.duration || ev.paused) return;
+    var f = ev.currentTime / ev.duration, p = part();
+    if (f < p.a - 0.02 || f > p.b) seek(p.a);
+  });
+  text.addEventListener('input', function () { words.textContent = text.value; });
+  $('.zooms').addEventListener('click', function (e) { var z = e.target.getAttribute('data-z'); if (z) zoomTo(+z); });
+  $('.tall').addEventListener('click', function () { toggle(this, frame.classList.toggle('tall')); });
+  $('.mute').addEventListener('click', function () { toggle(this, this.getAttribute('aria-pressed') !== 'true'); status.textContent = this.getAttribute('aria-pressed') === 'true' ? 'The copy will have no sound.' : 'The copy keeps its sound.'; });
+  $('.back').addEventListener('click', function () { status.textContent = ''; show(); home(); });
+  $('.keep').addEventListener('click', function () {
+    var p = part();
+    var c = { file: chosen.file, game: chosen.game, when: chosen.when + ' (edited)', secs: Math.max(1, (p.b - p.a) * (chosen.full || chosen.secs)), full: chosen.full || chosen.secs, where: 'edited', edited: true,
+      kept: { a: +from.value, b: +to.value, words: text.value, zoom: zoom, tall: frame.classList.contains('tall'), mute: $('.mute').getAttribute('aria-pressed') === 'true' } };
+    clips.unshift(c); chosen = c; tab = 'edited'; query.value = ''; pick.value = '';
+    show(); home(); status.textContent = 'Saved as a new copy. The first clip is unchanged.';
+  });
+
+  /* settings */
+  $('.len').addEventListener('change', function () { seconds = +this.value; status.textContent = 'New clips will be ' + time(seconds) + ' long.'; });
+  $('.savekey').addEventListener('change', function () {
+    key = this.value; $$('.keyname').forEach(function (e) { e.textContent = key; });
+    status.textContent = 'The save key is now ' + key + '.';
+  });
+  $('.chimes').addEventListener('change', function () { sounds = this.checked; });
+  addEventListener('keydown', function (e) {
+    if (e.key === key && (seen || winSeen) && !e.repeat) { e.preventDefault(); save(); }
+  });
+
+  /* clip size: (quality + sound) x seconds */
+  var LEN = [10, 30, 60, 120, 180, 300], Q = [2, 5, 8, 10, 15, 20, 25, 30, 40, 50];
+  var sl = $('.s-len'), sq = $('.s-q');
+  function size() {
+    var s = LEN[sl.value], q = Q[sq.value], mb = (q + 0.2) * s / 8, most = (50.2 * 300) / 8;
+    var said = s < 60 ? s + ' seconds' : s === 60 ? '1 minute' : s / 60 + ' minutes';
+    $('.o-len').textContent = said; $('.o-q').textContent = q + ' Mbit';
+    sl.setAttribute('aria-valuetext', said); sq.setAttribute('aria-valuetext', q + ' Mbit');
+    $('.mb').textContent = 'about ' + (mb >= 1000 ? (mb / 1000).toFixed(1) + ' GB' : Math.round(mb) + ' MB');
+    // square root, so that a short clip still shows as a bar
+    $('.m-clip').style.width = Math.sqrt(mb / most) * 100 + '%';
+    $('.m-copy').style.width = Math.sqrt(Math.min(mb, 20) / most) * 100 + '%';
+  }
+  sl.addEventListener('input', size); sq.addEventListener('input', size); size();
+
+  /* nothing keeps playing off screen */
   if (window.IntersectionObserver) {
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; play(); }).observe(screen);
-    new IntersectionObserver(function (e) { tl.classList.toggle('run', e[0].isIntersecting); }, { threshold: .3 }).observe(tl);
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe($('.hero'));
+    new IntersectionObserver(function (e) {
+      winSeen = e[0].isIntersecting; preview();
+      if (!winSeen) ev.pause(); else if (!edit.hidden && !still) play(ev);
+    }).observe(win);
+    new IntersectionObserver(function (e) { if (!e[0].isIntersecting) $('.how').pause(); }).observe($('.how'));
   }
-  document.addEventListener('visibilitychange', play);
-  btn.hidden = false;
-  btn.onclick = function () {
-    off = !off; btn.textContent = off ? 'Play motion' : 'Pause motion';
-    document.body.classList.toggle('off', off); clearTimeout(auto); play();
-  };
-  auto = setTimeout(save, 1800);
-  play();
+  document.addEventListener('visibilitychange', function () {
+    run(); preview(); if (document.hidden) ev.pause(); else if (!edit.hidden && !still && winSeen) play(ev);
+  });
+  var pause = $('.pause');
+  if (!calm) pause.hidden = false;
+  pause.addEventListener('click', function () {
+    still = !still; pause.textContent = still ? 'Play motion' : 'Pause motion';
+    run(); preview(); if (still) ev.pause(); else if (!edit.hidden && winSeen) play(ev);
+  });
 
-  // --p goes 0 to 1 as each scene moves through the window
-  var win = document.querySelector('.win'), edit = document.querySelector('.edit'), layers = document.querySelector('.layers');
-  function clamp(x) { return Math.min(1, Math.max(0, x)); }
-  function set(el, p) { el.style.setProperty('--p', p.toFixed(3)); }
-  function draw() {
-    var vh = innerHeight, e = edit.getBoundingClientRect();
-    set(screen, clamp(scrollY / (vh * 0.6)));
-    set(win, clamp((vh - win.getBoundingClientRect().top) / (vh * 0.9)));
-    set(layers, innerWidth > 800 ? clamp(.5 + .5 * -e.top / ((e.height - vh) * .65))
-                                 : clamp((vh - layers.getBoundingClientRect().top) / (vh * 0.7)));
-  }
-  addEventListener('scroll', draw, { passive: true });
-  addEventListener('resize', draw);
-  draw();
+  show(); run();
 })();
