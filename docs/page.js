@@ -36,7 +36,7 @@
   document.addEventListener('visibilitychange', play);
   if (!calm) {
     btn.hidden = false;
-    btn.onclick = function () { off = !off; btn.setAttribute('aria-pressed', off); btn.textContent = off ? 'Play motion' : 'Pause motion'; play(); };
+    btn.onclick = function () { off = !off; btn.textContent = off ? 'Play motion' : 'Pause motion'; play(); };
   }
   play();
 })();

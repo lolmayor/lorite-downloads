@@ -7,7 +7,7 @@ body{background:var(--red);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sa
 :focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 h1,h2{font-family:BC,Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.88}
 .front{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,3vw,48px)}
+header{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:22px clamp(18px,3vw,48px)}
 header img{height:36px;width:auto}header a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:center;padding:0 clamp(18px,3vw,48px)}
 h1{font-size:min(calc(var(--u)*9.6),6vw)}
