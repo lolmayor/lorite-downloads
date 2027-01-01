@@ -2,10 +2,10 @@
   // The clips in the demo: name.mp4 and name.jpg in media/. REEL is the one at the top of the page.
   var REEL = { file: 'reel' };
   var CLIPS = [
-    { file: 'val1', game: 'Valorant', when: '2026-12-29 21-40-00', secs: 8 },
-    { file: 'csgo', game: 'CS:GO', when: '2026-12-29 17-12-44', secs: 4 },
-    { file: 'fort', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5 },
-    { file: 'val2', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4 }
+    { file: 'val1', title: '4K', game: 'Valorant', when: '2026-12-29 21-40-00', secs: 8 },
+    { file: 'csgo', title: 'No scope', game: 'CS:GO', when: '2026-12-29 17-12-44', secs: 4 },
+    { file: 'fort', title: 'Flying truck', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5 },
+    { file: 'val2', title: 'Stupid play', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4 }
   ];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   var still = calm; // true: nothing starts playing by itself
@@ -14,12 +14,12 @@
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function src(c) { return 'media/' + c.file + '.mp4'; }
   function pic(c) { return 'media/' + c.file + '.jpg'; }
-  function name(c) { return c.game + ' ' + c.when; }
+  function name(c) { return c.title; }
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function play(v) { var p = v.play(); if (p) p.catch(function () {}); }
 
   var key = 'F8', seconds = 60, sounds = true;
-  var clips = CLIPS.map(function (c) { return { file: c.file, game: c.game, when: c.when, secs: c.secs, where: 'clips' }; });
+  var clips = CLIPS.map(function (c) { return { file: c.file, title: c.title, game: c.game, when: c.when, secs: c.secs, where: 'clips' }; });
   var tab = 'clips', chosen = clips[0];
 
   /* the chime is made here, and only a click or the save key plays it */
@@ -74,7 +74,7 @@
     if (Date.now() - last < 700) return; last = Date.now(); // one press, one clip
     var d = new Date();
     function two(n) { return ('0' + n).slice(-2); }
-    var c = { file: CLIPS[0].file, game: CLIPS[0].game, secs: seconds, where: 'clips',
+    var c = { file: CLIPS[0].file, title: 'New clip', game: CLIPS[0].game, secs: seconds, where: 'clips',
       when: d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + ' ' + two(d.getHours()) + '-' + two(d.getMinutes()) + '-' + two(d.getSeconds()) };
     clips.unshift(c);
     var editing = !edit.hidden;
@@ -102,7 +102,7 @@
   function shown() {
     var q = query.value.trim().toLowerCase();
     var out = clips.filter(function (c) {
-      return c.where === tab && (!pick.value || c.game === pick.value) && (!q || name(c).toLowerCase().indexOf(q) >= 0);
+      return c.where === tab && (!pick.value || c.game === pick.value) && (!q || (name(c) + ' ' + c.game).toLowerCase().indexOf(q) >= 0);
     });
     out.sort(function (a, b) {
       if (order.value === 'name') return name(a).localeCompare(name(b));
@@ -204,7 +204,7 @@
   $('.back').addEventListener('click', function () { status.textContent = ''; show(); home(); });
   $('.keep').addEventListener('click', function () {
     var p = part();
-    var c = { file: chosen.file, game: chosen.game, when: chosen.when + ' (edited)', secs: Math.max(1, (p.b - p.a) * (chosen.full || chosen.secs)), full: chosen.full || chosen.secs, where: 'edited', edited: true,
+    var c = { file: chosen.file, title: chosen.title + ' (edited)', game: chosen.game, when: chosen.when, secs: Math.max(1, (p.b - p.a) * (chosen.full || chosen.secs)), full: chosen.full || chosen.secs, where: 'edited', edited: true,
       kept: { a: +from.value, b: +to.value, words: text.value, zoom: zoom, tall: frame.classList.contains('tall'), mute: $('.mute').getAttribute('aria-pressed') === 'true' } };
     clips.unshift(c); chosen = c; tab = 'edited'; query.value = ''; pick.value = '';
     show(); home(); status.textContent = 'Saved as a new copy. The first clip is unchanged.';
