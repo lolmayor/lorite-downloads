@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://lorite.web.app/">
 <meta property="og:image" content="https://lorite.web.app/media/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=8">
-<script src="app.js?v=8" defer></script>
-<script src="page.js?v=8" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="app.js?v=9" defer></script>
+<script src="page.js?v=9" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -126,6 +126,31 @@
     <div class="meter" aria-hidden="true"><i class="m-copy"></i></div>
     <p class="sub">The short bar is the copy for Discord, which stays under 20 MB. Your full clip is kept as it was.</p>
     <p class="sub">An estimate. Busy pictures and quiet ones come out a little different.</p>
+  </div>
+</section>
+
+<section id="measured">
+  <h2>Measured so far</h2>
+  <p class="sub">Frames per second in real games. More is better.</p>
+  <div class="nums">
+    <div>
+      <h3>Valorant, RTX 3060</h3>
+      <dl>
+        <dt>Lorite recording</dt><dd>264</dd>
+        <dt>Nvidia's recorder</dt><dd>255</dd>
+      </dl>
+      <p>About the same FPS as Nvidia's recorder.</p>
+      <p class="fine">Ryzen 7 7700X, 1440p clips at 120 FPS, 25 Mbit, H.264. Average of the game's own FPS counter, read from video every 2 seconds, 22 and 21 readings. The two runs were at different moments and on different maps. Lorite version not noted, and there was no run without a recorder. Lorite set to H.265 costs more today: 218.</p>
+    </div>
+    <div>
+      <h3>Red Dead Redemption 2, RX 7900 XTX</h3>
+      <dl>
+        <dt>Lorite recording</dt><dd>103.8</dd>
+        <dt>No recorder</dt><dd>106.9 and 106.7</dd>
+      </dl>
+      <p>About 3 FPS while recording.</p>
+      <p class="fine">Ryzen 9 7900X3D, Lorite 0.9.0, one still scene in story mode, 75 seconds each, with two clips saved during the recording run.</p>
+    </div>
   </div>
 </section>
 

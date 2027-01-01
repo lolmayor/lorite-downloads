@@ -144,3 +144,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:2
   .win .tile:first-of-type{grid-row:span 1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin-top:28px}
+.nums h3{font-size:1rem}
+.nums dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:16px 0 12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nums dt{color:var(--soft)}
+.nums dd{margin:0;text-align:right;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.nums .fine{margin-top:8px;color:var(--soft);font-size:13px;line-height:1.5}
+@media (max-width:760px){.nums{grid-template-columns:1fr}}
