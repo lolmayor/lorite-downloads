@@ -1,4 +1,4 @@
-@font-face{font-family:I;src:url(media/inter-Regular.woff2);font-weight:400}@font-face{font-family:I;src:url(media/inter-SemiBold.woff2);font-weight:600}@font-face{font-family:I;src:url(media/inter-Black.woff2);font-weight:900}
+@font-face{font-family:I;src:url(https://lorite.pages.dev/media/inter-Regular.woff2),url(media/inter-Regular.woff2);font-weight:400}@font-face{font-family:I;src:url(https://lorite.pages.dev/media/inter-SemiBold.woff2),url(media/inter-SemiBold.woff2);font-weight:600}@font-face{font-family:I;src:url(https://lorite.pages.dev/media/inter-Black.woff2),url(media/inter-Black.woff2);font-weight:900}
 *{margin:0;padding:0;box-sizing:border-box}body{font:18px/1.5 I,sans-serif;background:var(--bg);color:var(--fg)}
 img{display:block;max-width:100%}h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.04}
 .w{max-width:1180px;margin:0 auto;padding:0 32px}a{color:inherit}
@@ -9,7 +9,7 @@ img{display:block;max-width:100%}h1,h2,h3{font-weight:900;letter-spacing:-.025em
 .play:after{content:"";position:absolute;left:38px;top:29px;border:19px solid transparent;border-left:30px solid #111;border-right:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:15px}
 .me{background:var(--me);font-weight:600}.no{color:var(--dim)}
-details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}.fine{font-size:14px;color:var(--dim)}
+ul{padding-left:22px}li{margin-top:8px}details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}.fine{font-size:14px;color:var(--dim)}
 .steps{display:flex;flex-wrap:wrap;gap:16px 48px;list-style:none;counter-reset:s;font-weight:600}.steps li{counter-increment:s;display:flex;align-items:center;gap:12px}
 .steps li:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--on)}
 footer{padding:28px 0;font-size:15px;color:var(--dim)}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
