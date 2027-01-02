@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://lorite.web.app/">
 <meta property="og:image" content="https://lorite.web.app/media/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=20">
+<script src="cdn.js?v=1"></script>
 <script src="app.js?v=16" defer></script>
-<script src="page.js?v=16" defer></script>
+<script src="page.js?v=18" defer></script>
 </head>
 <body>
 <header class="wrap">
   <img src="media/logo-white.svg" alt="Lorite" width="94" height="32">
   <nav aria-label="Page">
     <a href="#try">Try it</a><a href="#size">Clip size</a><a href="#get">Install</a><a href="help.html">Help</a>
-    <a class="btn small dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download</a>
+    <a class="btn small dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a>
   </nav>
 </header>
 
@@ -31,8 +32,8 @@
 <section class="hero">
   <div class="intro">
     <h1>Save the last minute of your game after it happens</h1>
-    <p>Lorite keeps the last 60 seconds while you play. Press <span class="keyname">F8</span> and they're a clip on your PC. Free for Windows 11, no account, no watermark.</p>
-    <p class="go"><a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a> <a class="btn ghost" href="#try">Try it in your browser</a></p>
+    <p>Press <span class="keyname">F8</span> while you play and the last 60 seconds are saved as a clip on your PC. Free for Windows 11, no account, no watermark.</p>
+    <p class="go"><a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a> <a class="btn ghost" href="#try">Try the clips window</a></p>
   </div>
   <figure class="game">
     <video muted loop playsinline preload="none" aria-label="Gameplay from Valorant, CS:GO and Fortnite"></video>
@@ -43,7 +44,7 @@
     <div class="strip" role="slider" tabindex="0" aria-label="Look back through the last minute" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
       <i class="cursor"></i>
     </div>
-    <button class="f8" type="button"><b class="keyname">F8</b><span>Save it</span></button>
+    <button class="f8" type="button"><b class="keyname">F8</b><span>Save clip</span></button>
     <div class="scale" aria-hidden="true"><span>60 s ago</span><span>45</span><span>30</span><span>15</span><span>now</span></div>
     <p class="hint">Point along the last minute, then press <span class="keyname">F8</span>.</p>
   </div>
@@ -141,7 +142,7 @@
       </dl>
       <p>About the same FPS as Nvidia ShadowPlay. One test.</p>
       <blockquote>“This gives me more fps.” <cite>A user with a 3060</cite></blockquote>
-      <p class="fine">Ryzen 7 7700X, 1440p clips at 120 FPS, 25 Mbit, H.264. Average of the game's own FPS counter, read from video every 2 seconds, 22 and 21 readings. The two runs were at different moments and on different maps. This was a test: Nvidia ShadowPlay vs Lorite.</p>
+      <p class="fine">Ryzen 7 7700X, 1440p clips at 120 FPS, 25 Mbit, H.264. Average of the game's own FPS counter, read from video every 2 seconds, 22 and 21 readings. The two runs were at different moments and on different maps.</p>
     </div>
     <div>
       <h3>Red Dead Redemption 2, RX 7900 XTX</h3>
@@ -159,16 +160,16 @@
   <div>
     <h2>Install it</h2>
     <ol><li>Download the setup file</li><li>Run it</li><li>Press F8 in a game</li></ol>
-    <p><a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download Lorite free</a></p>
+    <p><a class="btn dl" href="https://github.com/lolmayor/lorite-downloads/releases/download/v0.9.6/Lorite-Setup-0.9.6.exe">Download for Windows</a></p>
     <details><summary>What PC do I need?</summary><p>Windows 11. Made on an AMD card, less tested on Nvidia, not yet recording with Intel graphics.</p></details>
     <details><summary>Windows warned me. Why?</summary><p>Lorite is new and not signed yet. <a href="help.html#warnings">See what to do</a></p></details>
     <details><summary>Does it change my game?</summary><p>No. Lorite records the picture and never hooks into the game.</p></details>
     <details><summary>Where do my clips go?</summary><p>Into a folder on your own PC. Nothing is uploaded unless you press Share or switch on automatic YouTube upload.</p></details>
   </div>
   <div>
-    <video class="how" src="watch.mp4" poster="media/how.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="How-to video"></video>
+    <video class="how" src="watch.mp4" controls playsinline preload="none" width="1920" height="1080" aria-label="How-to video"><track kind="captions" srclang="en" label="English" src="watch.vtt" default></video>
     <p class="how-load" role="status"></p>
-    <p class="sub">The two-minute walkthrough was made with an earlier version. Subtitles are not in the download.</p>
+    <p class="sub">The two-minute walkthrough was made with an earlier version. The app's subtitle feature is not in the download.</p>
   </div>
 </section>
 <section id="next">
@@ -219,8 +220,9 @@
 </section>
 </main>
 
-<footer class="wrap">
+<footer class="wrap" id="contact">
   <p>The clips on this page are real gameplay, with player names removed.</p>
+  <p><a href="accessibility.html" target="_blank" rel="noopener">Accessibility (opens in a new tab)</a></p>
   <p><a href="help.html">Help and licenses</a></p>
   <p><a href="mailto:loriteclips@gmail.com">Contact: loriteclips@gmail.com</a></p>
   <button class="pause" type="button" hidden>Pause motion</button>

@@ -13,7 +13,9 @@
   function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function src(c) { return 'media/' + c.file + '.mp4'; }
-  function pic(c) { return 'media/' + c.file + '.jpg'; }
+  function pic(c) { return window.CDN + 'media/' + c.file + '.jpg'; }
+  /* a picture set from here that doesn't show an error by itself: try it, and use this site's copy if it fails */
+  function far(file, use) { var i = new Image(); i.onload = function () { use(i.src); }; i.onerror = function () { i.onerror = null; i.src = file; }; i.src = window.CDN + file; }
   function name(c) { return c.title; }
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function play(v) { var p = v.play(); if (p) p.catch(function () {}); }
@@ -44,7 +46,7 @@
      So a video is fetched once and played from memory. */
   var got = {};
   function whole(file, done, part) {
-    got[file] = got[file] || fetch(file).then(function (r) {
+    function get(from) { return fetch(from).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       var total = +r.headers.get('content-length'), n = 0, bits = [];
       if (!part || !total || !r.body) return r.blob();
@@ -54,7 +56,8 @@
         bits.push(x.value); n += x.value.length; part(Math.min(99, Math.round(n / total * 100)));
         return from.read().then(more);
       });
-    }).then(function (b) { return URL.createObjectURL(b); });
+    }); }
+    got[file] = got[file] || get(window.CDN + file).catch(function () { return get(file); }).then(function (b) { return URL.createObjectURL(b); });
     got[file].then(done, function () { delete got[file]; done(file); }); // if that fails, play it the plain way
   }
   function load(v, file, then) {
@@ -66,7 +69,9 @@
       if (then) then();
     });
   }
-  video.poster = pic(REEL);
+  far('media/' + REEL.file + '.jpg', function (u) { video.poster = u; });
+  far('media/strip.jpg', function (u) { $('.strip').style.backgroundImage = 'url("' + u + '")'; });
+  far('media/how.jpg', function (u) { $('.how').poster = u; });
 
   function run() {
     function off() { return still || !seen || document.hidden || back; }
@@ -238,7 +243,7 @@
     var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
     from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
     frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
-    ev.poster = pic(chosen); ev.removeAttribute('src'); ev.load(); load(ev, src(chosen), function () { if (!still && !edit.hidden && winSeen && !document.hidden) play(ev); });
+    var now = chosen; far('media/' + now.file + '.jpg', function (u) { if (chosen === now) ev.poster = u; }); ev.removeAttribute('src'); ev.load(); load(ev, src(chosen), function () { if (!still && !edit.hidden && winSeen && !document.hidden) play(ev); });
     labels(); status.textContent = 'Editing ' + name(chosen); text.focus({ preventScroll: true });
   }
   ev.addEventListener('loadedmetadata', function () { seek(part().a); });
