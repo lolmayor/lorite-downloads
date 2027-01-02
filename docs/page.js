@@ -146,6 +146,18 @@
     });
     return out;
   }
+  /* a highlight that slides to the chosen button */
+  function glide(box) {
+    var b = box && box.querySelector('[aria-pressed=true]');
+    if (!b || !b.offsetWidth) return; // hidden: nothing to measure
+    [['--x', b.offsetLeft], ['--y', b.offsetTop], ['--w', b.offsetWidth], ['--h', b.offsetHeight]].forEach(function (v) { box.style.setProperty(v[0], v[1] + 'px'); });
+    box.classList.add('glides'); // after the numbers, so nothing slides in on first sight
+  }
+  function glides() { glide($('.tabs')); glide($('.zooms')); }
+  addEventListener('resize', glides);
+  if (document.fonts) document.fonts.ready.then(glides);
+  function enter(view) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); } // a page that fades and rises in
+
   function preview() { // only the chosen tile moves
     $$('.tile video').forEach(function (v) { v.remove(); });
     var t = $('.tile[aria-current=true]');
@@ -155,6 +167,7 @@
   }
   function show() {
     $$('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === tab)); });
+    glide($('.tabs'));
     list.hidden = tab === 'settings'; set.hidden = tab !== 'settings'; edit.hidden = true;
     $('video', edit).pause();
     if (tab === 'settings') return;
@@ -192,7 +205,9 @@
   function home() { var t = $('.tile[aria-current=true]') || $('.tabs [aria-pressed=true]'); t.focus({ preventScroll: true }); }
   $('.tabs').addEventListener('click', function (e) {
     var t = e.target.getAttribute('data-tab'); if (!t) return;
+    var other = t !== tab || !edit.hidden;
     tab = t; status.textContent = ''; show();
+    if (other) enter(tab === 'settings' ? set : list);
   });
   $('.save').addEventListener('click', save);
   pick.addEventListener('change', show); order.addEventListener('change', show); query.addEventListener('input', show);
@@ -215,10 +230,11 @@
   function zoomTo(z) {
     zoom = z; ev.style.transform = 'scale(' + z + ')';
     $$('.zooms button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-z') === z)); });
+    glide($('.zooms'));
   }
   function toggle(b, on) { b.setAttribute('aria-pressed', String(on)); }
   function open() {
-    list.hidden = true; edit.hidden = false; preview();
+    list.hidden = true; edit.hidden = false; preview(); enter(edit);
     var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
     from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
     frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
