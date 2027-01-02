@@ -392,11 +392,11 @@
   });
 
   /* clip size: (quality + sound) x seconds */
-  var LEN = [10, 30, 60, 120, 180, 300], Q = [2, 5, 8, 10, 15, 20, 25, 30, 40, 50];
+  var Q = [2, 5, 8, 10, 15, 20, 25, 30, 40, 50];
   var sl = $('.s-len'), sq = $('.s-q');
   function size() {
-    var s = LEN[sl.value], q = Q[sq.value], mb = (q + 0.2) * s / 8, most = (50.2 * 300) / 8;
-    var said = s < 60 ? s + ' seconds' : s === 60 ? '1 minute' : s / 60 + ' minutes';
+    var s = sl.value * 15, q = Q[sq.value], mb = (q + 0.2) * s / 8, most = (50.2 * 300) / 8;
+    var said = [s >= 60 ? Math.floor(s / 60) + ' min' : '', s % 60 ? s % 60 + ' s' : ''].join(' ').trim();
     $('.o-len').textContent = said; $('.o-q').textContent = q + ' Mbit';
     sl.setAttribute('aria-valuetext', said); sq.setAttribute('aria-valuetext', q + ' Mbit');
     $('.mb').textContent = 'about ' + (mb >= 1000 ? (mb / 1000).toFixed(1) + ' GB' : Math.round(mb) + ' MB');
