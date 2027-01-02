@@ -3,9 +3,13 @@
   var REEL = { file: 'reel' };
   var CLIPS = [
     { file: 'val1', title: '4K', game: 'Valorant', when: '2026-12-29 21-40-00', secs: 8 },
+    { file: 'ace', title: 'Ace', game: 'Valorant', when: '2026-12-30 19-05-12', secs: 12, cut: 46 },
+    { file: 'round', title: 'Round won', game: 'Valorant', when: '2026-12-30 18-22-40', secs: 45 },
+    { file: 'round', title: 'Round won', game: 'Valorant', when: '2026-12-30 18-30-00', secs: 45, where: 'edited', edited: true },
+    { file: 'round-short', title: 'Round won - edited', game: 'Valorant', when: '2026-12-30 18-22-40', secs: 16, where: 'edited', edited: true },
     { file: 'csgo', title: 'No scope', game: 'CS:GO', when: '2026-12-29 17-12-44', secs: 4 },
-    { file: 'fort', title: 'Flying truck', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5 },
-    { file: 'val2', title: 'Stupid play', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4 }
+    { file: 'fort', title: 'Flying truck', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5, where: 'trash' },
+    { file: 'val2', title: 'Stupid play', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4, where: 'trash' }
   ];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   var still = calm; // true: nothing starts playing by itself
@@ -21,8 +25,8 @@
   function play(v) { var p = v.play(); if (p) p.catch(function () {}); }
 
   var key = 'F8', seconds = 60, sounds = true;
-  var clips = CLIPS.map(function (c) { return { file: c.file, title: c.title, game: c.game, when: c.when, secs: c.secs, where: 'clips' }; });
-  var tab = 'clips', chosen = clips[0];
+  var clips = CLIPS.map(function (c) { return { file: c.file, title: c.title, game: c.game, when: c.when, secs: c.secs, cut: c.cut, edited: c.edited, where: c.where || 'clips' }; });
+  var tab = 'clips', chosen; // show() picks the first one
 
   /* the chime is made here, and only a click or the save key plays it */
   var ac, last = 0;
@@ -163,17 +167,75 @@
   if (document.fonts) document.fonts.ready.then(glides);
   function enter(view) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); } // a page that fades and rises in
 
-  function preview() { // only the chosen tile moves
-    $$('.tile video').forEach(function (v) { v.remove(); });
+  /* A card that plays or is pointed at: its video, a bar along the foot and "where / how long". */
+  var thrifty = !!(navigator.connection && navigator.connection.saveData);
+  function card(t, c) {
+    var v = $('video', t);
+    if (v) return v;
+    v = make('video'); v.muted = v.loop = true; v.setAttribute('playsinline', '');
+    var bar = make('em', 'pbar'), fill = make('i'), len = $('span i', t);
+    bar.appendChild(fill); t.appendChild(v); t.appendChild(bar);
+    var k = c.kept || { a: 0, b: 100, speed: 1 }; // a saved copy shows only what was kept, at its speed
+    v.defaultPlaybackRate = v.playbackRate = k.speed;
+    v.from = function () { return k.a / 100 * v.duration; };
+    v.span = function () { return (k.b - k.a) / 100 * v.duration; };
+    v.mark = function () {
+      if (!v.duration) return;
+      var at = Math.max(0, v.currentTime - v.from()), all = v.span() / k.speed;
+      fill.style.width = Math.min(1, at / v.span()) * 100 + '%';
+      len.textContent = time(Math.min(all, at / k.speed)) + ' / ' + time(all);
+    };
+    v.addEventListener('loadedmetadata', function () { v.currentTime = v.from(); });
+    v.addEventListener('timeupdate', function () {
+      if (!v.paused && (v.currentTime >= v.from() + v.span() || v.currentTime < v.from() - 0.1)) v.currentTime = v.from();
+      v.mark();
+    });
+    v.done = function () { v.remove(); bar.remove(); len.textContent = time(c.secs); };
+    load(v, src(c));
+    return v;
+  }
+  function preview() { // only the chosen tile moves by itself
+    $$('.tile video').forEach(function (v) { v.done(); });
     var t = $('.tile[aria-current=true]');
     if (!t || still || !winSeen || list.hidden || document.hidden) return;
-    var v = make('video'); v.muted = v.loop = true; v.setAttribute('playsinline', '');
-    t.appendChild(v); load(v, src(chosen), function () { if (v.isConnected) play(v); });
+    var v = card(t, chosen);
+    v.autoplay = true; play(v);
+  }
+  /* the mouse over a card goes through the clip, with a line where you are */
+  function scrub(t, c) {
+    var line, wait, f = 0;
+    function go() {
+      var v = $('video', t);
+      if (!v || !v.duration) return;
+      v.currentTime = v.from() + f * (v.span() - 0.05); v.mark();
+    }
+    t.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || thrifty) return;
+      var r = t.getBoundingClientRect();
+      f = Math.min(1, Math.max(0, (e.clientX - r.left - 2) / (r.width - 4)));
+      if (!line) {
+        line = make('u', 'at'); t.appendChild(line);
+        wait = setTimeout(function () {
+          var v = card(t, c); v.autoplay = false; v.pause();
+          v.addEventListener('loadeddata', function () { v.pause(); go(); });
+          go();
+        }, 120);
+      }
+      line.style.left = f * 100 + '%';
+      go();
+    });
+    t.addEventListener('pointerleave', function () {
+      if (!line) return;
+      clearTimeout(wait); line.remove(); line = null;
+      var v = $('video', t); if (v) v.done();
+      if (t.getAttribute('aria-current') === 'true') preview();
+    });
   }
   function show() {
     $$('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === tab)); });
     glide($('.tabs'));
     list.hidden = tab === 'settings'; set.hidden = tab !== 'settings'; edit.hidden = true;
+    stop();
     $('video', edit).pause();
     if (tab === 'settings') return;
     var all = shown();
@@ -192,6 +254,7 @@
       var i = make('img'); i.src = pic(c); i.alt = ''; i.loading = 'lazy'; t.appendChild(i);
       var s = make('span'); s.appendChild(make('b', '', name(c))); s.appendChild(make('i', '', time(c.secs))); t.appendChild(s);
       t.addEventListener('click', function () { chosen = c; status.textContent = ''; show(); var n = $('.tile[aria-current=true]'); if (n) n.focus({ preventScroll: true }); });
+      scrub(t, c);
       wall.appendChild(t);
     });
     side.hidden = !chosen;
@@ -228,10 +291,57 @@
 
   /* editing */
   var ev = $('video', edit), frame = $('.frame'), words = $('.words'), text = $('.text');
-  var from = $('.in'), to = $('.out'), zoom = 1;
+  var from = $('.in'), to = $('.out'), zoom = 1, speed = 1;
+  var seek0 = $('.seek'), clock = $('.clock'), pp = $('.pp'), mark = $('.frame .at');
+  var held = false, dragging = false, was = 0, sliding;
   function part() { return { a: from.value / 100, b: to.value / 100 }; }
   function labels() { var all = chosen.full || chosen.secs; $('.from').textContent = time(part().a * all); $('.to').textContent = time(part().b * all); }
-  function seek(f) { if (ev.duration) ev.currentTime = f * (ev.duration - 0.05); }
+  function seek(f) { if (ev.duration) { was = f; ev.currentTime = f * (ev.duration - 0.05); } }
+  function stop() { cancelAnimationFrame(sliding); sliding = 0; } // the start handle stops moving by itself
+  function moving() { return !still && !held && !edit.hidden && winSeen && !document.hidden; }
+  function tick() { // the bar and the clock follow the video
+    if (ev.duration) {
+      var f = ev.currentTime / ev.duration;
+      if (!dragging) seek0.value = Math.round(f * 1000);
+      seek0.style.setProperty('--p', seek0.value / 10 + '%');
+      clock.textContent = time(ev.currentTime) + ' / ' + time(ev.duration);
+      seek0.setAttribute('aria-valuetext', clock.textContent);
+    }
+    pp.classList.toggle('on', !ev.paused);
+    pp.setAttribute('aria-label', ev.paused ? 'Play' : 'Pause');
+    if (!edit.hidden && !ev.paused) requestAnimationFrame(tick);
+  }
+  ['play', 'pause', 'seeked', 'loadedmetadata'].forEach(function (n) { ev.addEventListener(n, tick); });
+  pp.addEventListener('click', function () { held = !ev.paused; if (held) ev.pause(); else play(ev); });
+  var resume = false;
+  function drop() { if (!dragging) return; dragging = false; mark.hidden = true; if (resume) play(ev); }
+  seek0.addEventListener('pointerdown', function () { dragging = true; resume = !ev.paused; ev.pause(); });
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  seek0.addEventListener('input', function () { seek(seek0.value / 1000); mark.style.left = seek0.value / 10 + '%'; tick(); });
+  seek0.addEventListener('pointermove', function (e) { // the line on the picture shows where a press would go
+    var r = seek0.getBoundingClientRect();
+    mark.style.left = (dragging ? seek0.value / 10 : Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100))) + '%';
+    mark.hidden = false;
+  });
+  seek0.addEventListener('pointerleave', function () { if (!dragging) mark.hidden = true; });
+  function speedTo(s) {
+    speed = s; ev.defaultPlaybackRate = ev.playbackRate = s;
+    $$('.speeds button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-s') === s)); });
+  }
+  $('.speeds').addEventListener('click', function (e) { var s = e.target.getAttribute('data-s'); if (s) speedTo(+s); });
+  function shorten(at) { // the demo of cutting: the start slides to where the good part begins
+    var t0;
+    function step(now) {
+      t0 = t0 || now;
+      var k = Math.min(1, (now - t0) / 1100);
+      from.value = Math.round(at * k * (2 - k)); labels(); seek(part().a);
+      if (k < 1) sliding = requestAnimationFrame(step);
+      else status.textContent = 'Shortened. Press Save as new copy to keep it.';
+    }
+    if (still) { from.value = at; labels(); seek(part().a); status.textContent = 'Shortened. Press Save as new copy to keep it.'; return; }
+    status.textContent = 'Watch the start move: this cuts the clip down to its best part.';
+    sliding = requestAnimationFrame(function () { setTimeout(function () { if (sliding) sliding = requestAnimationFrame(step); }, 700); });
+  }
   function zoomTo(z) {
     zoom = z; ev.style.transform = 'scale(' + z + ')';
     $$('.zooms button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-z') === z)); });
@@ -243,16 +353,19 @@
     var k = chosen.kept || { a: 0, b: 100, words: '', zoom: 1 };
     from.value = k.a; to.value = k.b; text.value = words.textContent = k.words; zoomTo(k.zoom);
     frame.classList.toggle('tall', !!k.tall); toggle($('.tall'), !!k.tall); toggle($('.mute'), !!k.mute);
-    var now = chosen; far('media/' + now.file + '.jpg', function (u) { if (chosen === now) ev.poster = u; }); ev.removeAttribute('src'); ev.load(); load(ev, src(chosen), function () { if (!still && !edit.hidden && winSeen && !document.hidden) play(ev); });
+    stop(); speedTo(k.speed || 1); held = false; was = 0; seek0.value = 0; seek0.style.setProperty('--p', '0%'); clock.textContent = '0:00 / ' + time(chosen.full || chosen.secs); mark.hidden = true; tick();
+    var now = chosen; far('media/' + now.file + '.jpg', function (u) { if (chosen === now) ev.poster = u; }); ev.removeAttribute('src'); ev.load(); load(ev, src(chosen), function () { if (moving()) play(ev); });
     labels(); status.textContent = 'Editing ' + name(chosen); text.focus({ preventScroll: true });
+    if (chosen.cut && !chosen.kept) shorten(chosen.cut);
   }
   ev.addEventListener('loadedmetadata', function () { seek(part().a); });
-  from.addEventListener('input', function () { if (+from.value > to.value - 5) from.value = to.value - 5; labels(); seek(part().a); });
-  to.addEventListener('input', function () { if (+to.value < +from.value + 5) to.value = +from.value + 5; labels(); seek(part().b); });
+  from.addEventListener('input', function () { stop(); if (+from.value > to.value - 5) from.value = to.value - 5; labels(); seek(part().a); });
+  to.addEventListener('input', function () { stop(); if (+to.value < +from.value + 5) to.value = +from.value + 5; labels(); seek(part().b); });
   ev.addEventListener('timeupdate', function () { // play only the part that is kept
     if (!ev.duration || ev.paused) return;
     var f = ev.currentTime / ev.duration, p = part();
-    if (f < p.a - 0.02 || f > p.b) seek(p.a);
+    // back to the start at the end of the kept part, but leave a place you jumped to alone
+    if ((was <= p.b && f > p.b) || (f < was - 0.5 && f < p.a)) seek(p.a); else was = f;
   });
   text.addEventListener('input', function () { words.textContent = text.value; });
   $('.zooms').addEventListener('click', function (e) { var z = e.target.getAttribute('data-z'); if (z) zoomTo(+z); });
@@ -261,10 +374,10 @@
   $('.back').addEventListener('click', function () { status.textContent = ''; show(); home(); });
   $('.keep').addEventListener('click', function () {
     var p = part();
-    var c = { file: chosen.file, title: chosen.title + ' (edited)', game: chosen.game, when: chosen.when, secs: Math.max(1, (p.b - p.a) * (chosen.full || chosen.secs)), full: chosen.full || chosen.secs, where: 'edited', edited: true,
-      kept: { a: +from.value, b: +to.value, words: text.value, zoom: zoom, tall: frame.classList.contains('tall'), mute: $('.mute').getAttribute('aria-pressed') === 'true' } };
+    var c = { file: chosen.file, title: chosen.title + ' - edited', game: chosen.game, when: chosen.when, secs: Math.max(1, (p.b - p.a) * (chosen.full || chosen.secs) / speed), full: chosen.full || chosen.secs, where: 'edited', edited: true,
+      kept: { a: +from.value, b: +to.value, words: text.value, zoom: zoom, speed: speed, tall: frame.classList.contains('tall'), mute: $('.mute').getAttribute('aria-pressed') === 'true' } };
     clips.unshift(c); chosen = c; tab = 'edited'; query.value = ''; pick.value = '';
-    show(); home(); status.textContent = 'Saved as a new copy. The first clip is unchanged.';
+    stop(); show(); home(); status.textContent = 'Saved as a new copy. The first clip is unchanged.';
   });
 
   /* settings */
@@ -314,18 +427,18 @@
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe($('.hero'));
     new IntersectionObserver(function (e) {
       winSeen = e[0].isIntersecting; preview();
-      if (!winSeen) ev.pause(); else if (!edit.hidden && !still) play(ev);
+      if (!winSeen) ev.pause(); else if (moving()) play(ev);
     }).observe(win);
     new IntersectionObserver(function (e) { howSeen = e[0].isIntersecting; if (!howSeen) how.pause(); }).observe(how);
   }
   document.addEventListener('visibilitychange', function () {
-    run(); preview(); if (document.hidden) ev.pause(); else if (!edit.hidden && !still && winSeen) play(ev);
+    run(); preview(); if (document.hidden) ev.pause(); else if (moving()) play(ev);
   });
   var pause = $('.pause');
   if (!calm) pause.hidden = false;
   pause.addEventListener('click', function () {
     still = !still; pause.textContent = still ? 'Play motion' : 'Pause motion';
-    run(); preview(); if (still) ev.pause(); else if (!edit.hidden && winSeen) play(ev);
+    run(); preview(); if (still) ev.pause(); else if (moving()) play(ev);
   });
 
   show(); run();
