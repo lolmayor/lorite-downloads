@@ -3,10 +3,10 @@
   var REEL = { file: 'reel' };
   var CLIPS = [
     { file: 'val1', title: '4K', game: 'Valorant', when: '2026-12-29 21-40-00', secs: 8 },
-    { file: 'ace', title: 'Ace', game: 'Valorant', when: '2026-12-30 19-05-12', secs: 12, cut: 46 },
-    { file: 'round', title: 'Round won', game: 'Valorant', when: '2026-12-30 18-22-40', secs: 45 },
-    { file: 'round', title: 'Round won', game: 'Valorant', when: '2026-12-30 18-30-00', secs: 45, where: 'edited', edited: true },
-    { file: 'round-short', title: 'Round won - edited', game: 'Valorant', when: '2026-12-30 18-22-40', secs: 16, where: 'edited', edited: true },
+    { file: 'ace-2', title: 'Ace', game: 'Valorant', when: '2026-12-30 19-05-12', secs: 12, cut: 46 },
+    { file: 'round-2', title: 'Round won', game: 'Valorant', when: '2026-12-30 18-22-40', secs: 45 },
+    { file: 'round-2', title: 'Round won', game: 'Valorant', when: '2026-12-30 18-30-00', secs: 45, where: 'edited', edited: true },
+    { file: 'round-short-2', title: 'Round won - edited', game: 'Valorant', when: '2026-12-30 18-22-40', secs: 16, where: 'edited', edited: true },
     { file: 'csgo', title: 'No scope', game: 'CS:GO', when: '2026-12-29 17-12-44', secs: 4 },
     { file: 'fort', title: 'Flying truck', game: 'Fortnite', when: '2026-12-29 20-15-31', secs: 5, where: 'trash' },
     { file: 'val2', title: 'Stupid play', game: 'Valorant', when: '2026-12-29 16-05-10', secs: 4, where: 'trash' }
